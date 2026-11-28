@@ -14,6 +14,7 @@ export { JsonError } from './php-js-toolkit.errors';
 export { phpJsonEncode } from './php-json';
 export {
     isPhpInteger,
+    isPhpNumeric,
     isPhpTruthy,
     phpFloatval,
     phpInteger,

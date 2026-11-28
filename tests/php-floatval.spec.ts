@@ -4,11 +4,12 @@
  * @link https://www.blackcube.io
  */
 
-import { phpFloatval } from '../src/php-number';
+import { isPhpNumeric, phpFloatval } from '../src/php-number';
 import { fixture } from './support/fixture-helper';
 
 interface IMeasuredFloats {
     floats: Array<[unknown, string]>;
+    numerics: Array<[unknown, boolean]>;
 }
 
 const NAMED: Record<string, number> = {
@@ -25,10 +26,11 @@ function written(float: string): number {
 }
 
 /**
- * The cast to a float as PHP gives it. `php-floatval.json` holds what PHP 8.5 gave for `(float) $value` on the values
- * the toolkit casts to an integer: `[value, the float written with all its digits]`.
+ * The cast to a float and what is numeric, as PHP gives them. `php-floatval.json` holds what PHP 8.5 gave for the
+ * values the toolkit casts to an integer: `[value, (float) $value written with all its digits]` and
+ * `[value, is_numeric($value)]`.
  */
-describe('cast to a float', () => {
+describe('cast to a float, numeric values', () => {
     let measured: IMeasuredFloats;
 
     beforeAll(async () => {
@@ -41,6 +43,13 @@ describe('cast to a float', () => {
             .map(([value, float]) => [value, float, phpFloatval(value)]);
 
         expect(measured.floats.length).toBe(138);
+        expect(gaps).toEqual([]);
+    });
+
+    it('tells every measured value numeric or not as PHP does', () => {
+        const gaps = measured.numerics.filter(([value, isNumeric]) => isPhpNumeric(value) !== isNumeric);
+
+        expect(measured.numerics.length).toBe(138);
         expect(gaps).toEqual([]);
     });
 
@@ -58,5 +67,14 @@ describe('cast to a float', () => {
         expect(phpFloatval([])).toBe(0);
         expect(phpFloatval([0])).toBe(1);
         expect(phpFloatval({})).toBe(1);
+    });
+
+    it('takes as numeric a string that is a number from end to end', () => {
+        expect(isPhpNumeric('12')).toBe(true);
+        expect(isPhpNumeric(' 1.5 ')).toBe(true);
+        expect(isPhpNumeric('1e3')).toBe(true);
+        expect(isPhpNumeric('12abc')).toBe(false);
+        expect(isPhpNumeric('')).toBe(false);
+        expect(isPhpNumeric(null)).toBe(false);
     });
 });

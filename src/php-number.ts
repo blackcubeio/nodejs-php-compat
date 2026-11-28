@@ -100,6 +100,20 @@ export function phpInteger(value: unknown): string {
 }
 
 /**
+ * A string that is a number from end to end, as `is_numeric()` takes it: spaces around, a sign, digits with or
+ * without a fraction, an exponent.
+ */
+const NUMERIC = /^[ \t\n\r\v\f]*[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?[ \t\n\r\v\f]*$/;
+
+/**
+ * Whether a value is a number or a string that holds one from end to end, as `is_numeric()` tells: `'12'`, `' 1.5'`,
+ * `'1e3'` are, `'12abc'` and `''` are not.
+ */
+export function isPhpNumeric(value: unknown): boolean {
+    return typeof value === 'number' || typeof value === 'bigint' || (typeof value === 'string' && NUMERIC.test(value) === true);
+}
+
+/**
  * A value cast to a float, as `(float) $value` and `floatval()` do: a string gives the number it starts with, `0`
  * when it starts with none, the infinite when no float holds it (`1e999`); a boolean gives `0` or `1`; a list gives
  * `0` when it is empty and `1` otherwise; an object gives `1`; anything else gives `0`.
