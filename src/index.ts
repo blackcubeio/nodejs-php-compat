@@ -5,12 +5,24 @@
  */
 
 export {
+    phpAdd,
+    phpDivide,
+    phpIntdiv,
+    phpModulo,
+    phpMultiply,
+    phpSubtract,
+} from './php-arithmetic';
+export {
     isPhpIterable,
     isPlainObject,
     phpIterableValues,
 } from './php-array';
 export { phpFloat } from './php-float';
-export { JsonError } from './php-js-toolkit.errors';
+export {
+    ArithmeticError,
+    DivisionByZeroError,
+    JsonError,
+} from './php-js-toolkit.errors';
 export { phpJsonEncode } from './php-json';
 export {
     isPhpInteger,

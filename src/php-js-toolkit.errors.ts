@@ -13,3 +13,23 @@ export class JsonError extends Error {
         this.name = 'JsonError';
     }
 }
+
+/**
+ * A computation PHP refuses — its `ArithmeticError`. The message is the one of PHP.
+ */
+export class ArithmeticError extends Error {
+    constructor(message: string, options?: ErrorOptions) {
+        super(message, options);
+        this.name = 'ArithmeticError';
+    }
+}
+
+/**
+ * A division or a modulo by zero — the `DivisionByZeroError` of PHP. The message is the one of PHP.
+ */
+export class DivisionByZeroError extends ArithmeticError {
+    constructor(message: string, options?: ErrorOptions) {
+        super(message, options);
+        this.name = 'DivisionByZeroError';
+    }
+}

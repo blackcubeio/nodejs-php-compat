@@ -21,6 +21,13 @@ npm install @blackcube/php-js-toolkit
 | `isPhpNumeric(value)` | `is_numeric($value)` | `isPhpNumeric(' 1e3')` → `true`, `isPhpNumeric('12abc')` → `false` |
 | `phpFloatval(value)` | `(float) $value` | `phpFloatval('12abc')` → `12`, `phpFloatval('abc')` → `0` |
 | `isPhpTruthy(value)` | `(bool) $value` | `isPhpTruthy('0')` → `false`, `isPhpTruthy('0.0')` → `true` |
+| `phpAdd(left, right)` | `$left + $right` | `phpAdd(1n, 2n)` → `3n`, `phpAdd(9223372036854775807n, 1n)` → `9223372036854775808`, a float |
+| `phpSubtract(left, right)` | `$left - $right` | `phpSubtract(1n, 0.5)` → `0.5` |
+| `phpMultiply(left, right)` | `$left * $right` | `phpMultiply(65n, 29n)` → `1885n`, `phpMultiply(2n, 1.5)` → `3` |
+| `phpDivide(left, right)` | `$left / $right` | `phpDivide(6n, 3n)` → `2n`, `phpDivide(1n, 3n)` → `0.3333333333333333` |
+| `phpIntdiv(left, right)` | `intdiv($left, $right)` | `phpIntdiv(7n, 2n)` → `3n` |
+| `phpModulo(left, right)` | `$left % $right` | `phpModulo(-7n, 2n)` → `-1n` |
+| `ArithmeticError`, `DivisionByZeroError` | the errors of the same name | raised by `phpDivide`, `phpIntdiv` and `phpModulo` on a zero divisor |
 | `phpJsonEncode(value)` | `json_encode($value)` | `phpJsonEncode({ path: '/a', price: 1e25 })` → `'{"path":"\/a","price":1.0e+25}'` |
 | `PHP_SPACE` | `\s` in a pattern with the `u` modifier | ``new RegExp(`^${PHP_SPACE}+`, 'u')`` |
 | `PHP_ASCII_SPACE` | `\s` in a pattern without the `u` modifier | ``new RegExp(`${PHP_ASCII_SPACE}*,${PHP_ASCII_SPACE}*`)`` |
@@ -50,6 +57,17 @@ digits, `9.3e18` is past the integers and is written as PHP writes a float.
   gives `1`.
 - `phpJsonEncode` writes a list as a JSON array and a plain object as a JSON object, the empty ones too.
 
+## Computing as PHP does
+
+A `number` holds the whole numbers exactly up to `2^53`, an integer of PHP up to `2^63`. Where a computation has to
+keep every digit, the two types of PHP are told apart: a `bigint` stands for an integer, a `number` for a float.
+
+- Two integers give an integer. Past the 64 bits the result is a float, computed from the two values as floats:
+  `phpMultiply(3037000500n, 3037000500n)` is a `number`.
+- A float on either side gives a float.
+- `phpDivide` gives an integer when two integers divide exactly, a float otherwise.
+- A zero divisor raises `DivisionByZeroError`, with the message of PHP (`Division by zero`, `Modulo by zero`).
+
 ## One array in PHP, two shapes in JavaScript
 
 PHP has one array for the list and for the map. Here a list stands for the list array of PHP, and a plain object
@@ -65,9 +83,9 @@ npm test        # every case replays what PHP 8.5 gave for the same value
 ```
 
 The values measured in PHP are in `tests/support/fixtures`: 4 515 floats, 59 numbers, 138 casts to an integer,
-the same 138 values cast to a float and told numeric or not, 25 casts to a boolean, 108 JSON, 20 values iterated or
-not, the code points `\s` matches among all of Unicode, and for the 256 bytes the ones `\s` matches without `u` and
-the ones `trim()` strips.
+the same 138 values cast to a float and told numeric or not, 25 casts to a boolean, 7 334 results of the arithmetic
+on 39 integers and floats, 108 JSON, 20 values iterated or not, the code points `\s` matches among all of Unicode,
+and for the 256 bytes the ones `\s` matches without `u` and the ones `trim()` strips.
 
 ## License
 
