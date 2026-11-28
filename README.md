@@ -21,6 +21,8 @@ npm install @blackcube/php-js-toolkit
 | `isPhpTruthy(value)` | `(bool) $value` | `isPhpTruthy('0')` → `false`, `isPhpTruthy('0.0')` → `true` |
 | `phpJsonEncode(value)` | `json_encode($value)` | `phpJsonEncode({ path: '/a', price: 1e25 })` → `'{"path":"\/a","price":1.0e+25}'` |
 | `PHP_SPACE` | `\s` in a pattern with the `u` modifier | ``new RegExp(`^${PHP_SPACE}+`, 'u')`` |
+| `PHP_ASCII_SPACE` | `\s` in a pattern without the `u` modifier | ``new RegExp(`${PHP_ASCII_SPACE}*,${PHP_ASCII_SPACE}*`)`` |
+| `phpTrim(value)` | `trim($string)` | `phpTrim(' a\n')` → `'a'`; the form feed stays, the null byte goes |
 | `JsonError` | `JsonException` | raised by `phpJsonEncode` on `NaN` and on an infinite number |
 | `isPlainObject(value)` | an associative array | `isPlainObject({ a: 1 })` → `true`, `isPlainObject([1])` → `false` |
 | `isPhpIterable(value)` | `is_iterable($value)` | `isPhpIterable([1, 2])` → `true`, `isPhpIterable('abc')` → `false` |
@@ -61,7 +63,8 @@ npm test        # every case replays what PHP 8.5 gave for the same value
 ```
 
 The values measured in PHP are in `tests/support/fixtures`: 4 515 floats, 59 numbers, 138 casts to an integer,
-25 casts to a boolean, 108 JSON, 20 values iterated or not, and the code points `\s` matches among all of Unicode.
+25 casts to a boolean, 108 JSON, 20 values iterated or not, the code points `\s` matches among all of Unicode, and
+for the 256 bytes the ones `\s` matches without `u` and the ones `trim()` strips.
 
 ## License
 

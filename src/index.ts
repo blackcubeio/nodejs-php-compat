@@ -18,4 +18,5 @@ export {
     phpInteger,
     phpNumber,
 } from './php-number';
-export { PHP_SPACE } from './php-pattern';
+export { PHP_ASCII_SPACE, PHP_SPACE } from './php-pattern';
+export { phpTrim } from './php-string';
