@@ -1,0 +1,63 @@
+# @blackcube/php-js-toolkit
+
+What makes JavaScript give the values PHP gives. The Blackcube packages exist in PHP and in Node, and both read and
+write the same database and the same files: a float written in a SQL, the name of a derived file, a JSON stored in a
+column have to be the same on both sides. This package holds the code that makes it so. No dependency, no framework.
+
+## Installation
+
+```bash
+npm install @blackcube/php-js-toolkit
+```
+
+## What is in it
+
+| Export | What PHP does | Example |
+|---|---|---|
+| `phpFloat(value)` | `(string) $float` | `phpFloat(1 / 3)` → `'0.33333333333333'`, `phpFloat(1e25)` → `'1.0E+25'` |
+| `phpNumber(value)` | `(string) $number` | `phpNumber(1e18)` → `'1000000000000000000'`, `phpNumber(9.3e18)` → `'9.3E+18'` |
+| `isPhpInteger(value)` | `is_int($number)` | `isPhpInteger(12)` → `true`, `isPhpInteger(0.5)` → `false` |
+| `phpInteger(value)` | `(string) (int) $value` | `phpInteger('12abc')` → `'12'`, `phpInteger(1.9)` → `'1'` |
+| `isPhpTruthy(value)` | `(bool) $value` | `isPhpTruthy('0')` → `false`, `isPhpTruthy('0.0')` → `true` |
+| `phpJsonEncode(value)` | `json_encode($value)` | `phpJsonEncode({ path: '/a', price: 1e25 })` → `'{"path":"\/a","price":1.0e+25}'` |
+| `PHP_SPACE` | `\s` in a pattern with the `u` modifier | ``new RegExp(`^${PHP_SPACE}+`, 'u')`` |
+| `JsonError` | `JsonException` | raised by `phpJsonEncode` on `NaN` and on an infinite number |
+
+```typescript
+import { phpFloat, phpJsonEncode } from '@blackcube/php-js-toolkit';
+
+const token = `rotate-${phpFloat(45.5)}`;              // 'rotate-45.5', as PHP writes it
+const json = phpJsonEncode({ path: '/blog/2026' });    // '{"path":"\/blog\/2026"}', as json_encode() writes it
+```
+
+## Two types of numbers in PHP, one in JavaScript
+
+PHP tells an integer from a float, JavaScript has `number` for both. The rule of this package: a whole number within
+the 64 bits of PHP (`-2^63` to `2^63 - 1`) is an integer, any other number is a float. `1e18` is written with all its
+digits, `9.3e18` is past the integers and is written as PHP writes a float.
+
+- `phpFloat` writes 14 significant digits, as PHP does with its default `precision`; the rounding is done on the exact
+  value of the float.
+- `phpInteger` follows the cast of PHP: a float loses its fraction and wraps around the 64 bits past them; a string
+  gives the number it starts with, kept within the 64 bits; a list gives `0` when empty and `1` otherwise; an object
+  gives `1`.
+- `phpJsonEncode` writes a list as a JSON array and a plain object as a JSON object, the empty ones too: the plain
+  object of JavaScript stands for the `stdClass` of PHP.
+
+## Scripts
+
+```bash
+npm run build   # dist/: CommonJS, ES module, declarations
+npm test        # every case replays what PHP 8.5 gave for the same value
+```
+
+The values measured in PHP are in `tests/support/fixtures`: 4 515 floats, 59 numbers, 138 casts to an integer,
+25 casts to a boolean, 108 JSON, and the code points `\s` matches among all of Unicode.
+
+## License
+
+BSD-3-Clause. See [LICENSE.md](LICENSE.md).
+
+## Author
+
+Philippe Gaultier <philippe@blackcube.io>

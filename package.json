@@ -1,0 +1,39 @@
+{
+    "name": "@blackcube/php-js-toolkit",
+    "version": "1.0.0-beta01",
+    "description": "Blackcube PHP / JS toolkit: what makes JavaScript give the values PHP gives — floats and integers written, casts, json_encode, patterns",
+    "author": "Philippe Gaultier <philippe@blackcube.io>",
+    "license": "BSD-3-Clause",
+    "type": "module",
+    "module": "./dist/index.es.js",
+    "main": "./dist/index.cjs",
+    "types": "./dist/types/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/types/index.d.ts",
+            "import": "./dist/index.es.js",
+            "require": "./dist/index.cjs"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "devDependencies": {
+        "@rollup/plugin-typescript": "^12.3.0",
+        "@types/jest": "^30.0.0",
+        "@types/node": "^26.6.5",
+        "jest": "^30.5.2",
+        "rimraf": "^6.1.2",
+        "rollup": "^4.53.3",
+        "ts-jest": "^29.4.14",
+        "tslib": "^2.8.1",
+        "typescript": "^6.0.3"
+    },
+    "scripts": {
+        "clean": "rimraf ./dist",
+        "build": "rollup -c",
+        "prebuild": "npm run clean && tsc --emitDeclarationOnly",
+        "build:watch": "rollup -cw",
+        "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    }
+}
