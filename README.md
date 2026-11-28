@@ -65,8 +65,9 @@ npm test        # every case replays what PHP 8.5 gave for the same value
 ```
 
 The values measured in PHP are in `tests/support/fixtures`: 4 515 floats, 59 numbers, 138 casts to an integer,
-25 casts to a boolean, 108 JSON, 20 values iterated or not, the code points `\s` matches among all of Unicode, and
-for the 256 bytes the ones `\s` matches without `u` and the ones `trim()` strips.
+the same 138 values cast to a float and told numeric or not, 25 casts to a boolean, 108 JSON, 20 values iterated or
+not, the code points `\s` matches among all of Unicode, and for the 256 bytes the ones `\s` matches without `u` and
+the ones `trim()` strips.
 
 ## License
 
