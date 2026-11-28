@@ -15,6 +15,7 @@ export { phpJsonEncode } from './php-json';
 export {
     isPhpInteger,
     isPhpTruthy,
+    phpFloatval,
     phpInteger,
     phpNumber,
 } from './php-number';
