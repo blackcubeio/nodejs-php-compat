@@ -22,6 +22,9 @@ npm install @blackcube/php-js-toolkit
 | `phpJsonEncode(value)` | `json_encode($value)` | `phpJsonEncode({ path: '/a', price: 1e25 })` → `'{"path":"\/a","price":1.0e+25}'` |
 | `PHP_SPACE` | `\s` in a pattern with the `u` modifier | ``new RegExp(`^${PHP_SPACE}+`, 'u')`` |
 | `JsonError` | `JsonException` | raised by `phpJsonEncode` on `NaN` and on an infinite number |
+| `isPlainObject(value)` | an associative array | `isPlainObject({ a: 1 })` → `true`, `isPlainObject([1])` → `false` |
+| `isPhpIterable(value)` | `is_iterable($value)` | `isPhpIterable([1, 2])` → `true`, `isPhpIterable('abc')` → `false` |
+| `phpIterableValues(value)` | the values of a `foreach` | `phpIterableValues({ x: 1, y: 2 })` → `[1, 2]` |
 
 ```typescript
 import { phpFloat, phpJsonEncode } from '@blackcube/php-js-toolkit';
@@ -41,8 +44,14 @@ digits, `9.3e18` is past the integers and is written as PHP writes a float.
 - `phpInteger` follows the cast of PHP: a float loses its fraction and wraps around the 64 bits past them; a string
   gives the number it starts with, kept within the 64 bits; a list gives `0` when empty and `1` otherwise; an object
   gives `1`.
-- `phpJsonEncode` writes a list as a JSON array and a plain object as a JSON object, the empty ones too: the plain
-  object of JavaScript stands for the `stdClass` of PHP.
+- `phpJsonEncode` writes a list as a JSON array and a plain object as a JSON object, the empty ones too.
+
+## One array in PHP, two shapes in JavaScript
+
+PHP has one array for the list and for the map. Here a list stands for the list array of PHP, and a plain object
+for its associative array: both are iterated, a plain object by its values. An empty plain object stays an object —
+`{}` in JSON, true as a boolean — where PHP writes `new stdClass`: an empty array of PHP is a list. Any other
+iterable object, a `Set` or a generator, stands for a `Traversable`.
 
 ## Scripts
 
@@ -52,7 +61,7 @@ npm test        # every case replays what PHP 8.5 gave for the same value
 ```
 
 The values measured in PHP are in `tests/support/fixtures`: 4 515 floats, 59 numbers, 138 casts to an integer,
-25 casts to a boolean, 108 JSON, and the code points `\s` matches among all of Unicode.
+25 casts to a boolean, 108 JSON, 20 values iterated or not, and the code points `\s` matches among all of Unicode.
 
 ## License
 
