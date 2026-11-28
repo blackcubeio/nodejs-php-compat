@@ -4,6 +4,11 @@
  * @link https://www.blackcube.io
  */
 
+export {
+    isPhpIterable,
+    isPlainObject,
+    phpIterableValues,
+} from './php-array';
 export { phpFloat } from './php-float';
 export { JsonError } from './php-js-toolkit.errors';
 export { phpJsonEncode } from './php-json';
