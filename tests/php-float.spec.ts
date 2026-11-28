@@ -18,6 +18,14 @@ describe('phpFloat', () => {
         expect(phpFloat(0.5)).toBe('0.5');
         expect(phpFloat(1.5e-5)).toBe('1.5E-5');
         expect(phpFloat(1e25)).toBe('1.0E+25');
+        expect(phpFloat(45.5)).toBe('45.5');
+    });
+
+    it('writes the whole numbers without a fraction', () => {
+        expect(phpFloat(90)).toBe('90');
+        expect(phpFloat(-90)).toBe('-90');
+        expect(phpFloat(0)).toBe('0');
+        expect(phpFloat(-0)).toBe('-0');
     });
 
     it('writes what is not a number as PHP does', () => {
