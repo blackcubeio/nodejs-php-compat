@@ -18,6 +18,8 @@ npm install @blackcube/php-js-toolkit
 | `phpNumber(value)` | `(string) $number` | `phpNumber(1e18)` → `'1000000000000000000'`, `phpNumber(9.3e18)` → `'9.3E+18'` |
 | `isPhpInteger(value)` | `is_int($number)` | `isPhpInteger(12)` → `true`, `isPhpInteger(0.5)` → `false` |
 | `phpInteger(value)` | `(string) (int) $value` | `phpInteger('12abc')` → `'12'`, `phpInteger(1.9)` → `'1'` |
+| `isPhpNumeric(value)` | `is_numeric($value)` | `isPhpNumeric(' 1e3')` → `true`, `isPhpNumeric('12abc')` → `false` |
+| `phpFloatval(value)` | `(float) $value` | `phpFloatval('12abc')` → `12`, `phpFloatval('abc')` → `0` |
 | `isPhpTruthy(value)` | `(bool) $value` | `isPhpTruthy('0')` → `false`, `isPhpTruthy('0.0')` → `true` |
 | `phpJsonEncode(value)` | `json_encode($value)` | `phpJsonEncode({ path: '/a', price: 1e25 })` → `'{"path":"\/a","price":1.0e+25}'` |
 | `PHP_SPACE` | `\s` in a pattern with the `u` modifier | ``new RegExp(`^${PHP_SPACE}+`, 'u')`` |

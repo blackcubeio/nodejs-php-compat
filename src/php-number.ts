@@ -100,6 +100,47 @@ export function phpInteger(value: unknown): string {
 }
 
 /**
+ * A string that is a number from end to end, as `is_numeric()` takes it: spaces around, a sign, digits with or
+ * without a fraction, an exponent.
+ */
+const NUMERIC = /^[ \t\n\r\v\f]*[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?[ \t\n\r\v\f]*$/;
+
+/**
+ * Whether a value is a number or a string that holds one from end to end, as `is_numeric()` tells: `'12'`, `' 1.5'`,
+ * `'1e3'` are, `'12abc'` and `''` are not.
+ */
+export function isPhpNumeric(value: unknown): boolean {
+    return typeof value === 'number' || typeof value === 'bigint' || (typeof value === 'string' && NUMERIC.test(value) === true);
+}
+
+/**
+ * A value cast to a float, as `(float) $value` and `floatval()` do: a string gives the number it starts with, `0`
+ * when it starts with none, the infinite when no float holds it (`1e999`); a boolean gives `0` or `1`; a list gives
+ * `0` when it is empty and `1` otherwise; an object gives `1`; anything else gives `0`.
+ */
+export function phpFloatval(value: unknown): number {
+    let float = 0;
+
+    if (typeof value === 'number') {
+        float = value;
+    } else if (typeof value === 'bigint') {
+        float = Number(value);
+    } else if (typeof value === 'boolean') {
+        float = value === true ? 1 : 0;
+    } else if (typeof value === 'string') {
+        const leading = LEADING_NUMBER.exec(value);
+
+        float = leading === null ? 0 : Number(`${leading[1]}${leading[2]}${leading[3] ?? ''}`);
+    } else if (Array.isArray(value) === true) {
+        float = (value as unknown[]).length === 0 ? 0 : 1;
+    } else if (typeof value === 'object' && value !== null) {
+        float = 1;
+    }
+
+    return float;
+}
+
+/**
  * Whether PHP takes a value as true: everything but `false`, `0`, an empty string, `'0'`, `null` and an empty list.
  */
 export function isPhpTruthy(value: unknown): boolean {
