@@ -1,0 +1,50 @@
+{
+    "asciiSpaces": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        32
+    ],
+    "trimmed": [
+        0,
+        9,
+        10,
+        11,
+        13,
+        32
+    ],
+    "unicode": [
+        [
+            133,
+            false,
+            false
+        ],
+        [
+            160,
+            false,
+            false
+        ],
+        [
+            5760,
+            false,
+            false
+        ],
+        [
+            8195,
+            false,
+            false
+        ],
+        [
+            12288,
+            false,
+            false
+        ],
+        [
+            65279,
+            false,
+            false
+        ]
+    ]
+}
