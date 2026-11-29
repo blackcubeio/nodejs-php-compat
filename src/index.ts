@@ -33,4 +33,10 @@ export {
     phpNumber,
 } from './php-number';
 export { PHP_ASCII_SPACE, PHP_SPACE } from './php-pattern';
-export { phpTrim } from './php-string';
+export {
+    phpLcfirst,
+    phpStrtolower,
+    phpStrtoupper,
+    phpTrim,
+    phpUcfirst,
+} from './php-string';

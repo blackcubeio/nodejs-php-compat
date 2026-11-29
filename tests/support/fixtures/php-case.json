@@ -1,0 +1,212 @@
+[
+    [
+        "",
+        "",
+        "",
+        "",
+        ""
+    ],
+    [
+        "a",
+        "a",
+        "A",
+        "A",
+        "a"
+    ],
+    [
+        "A",
+        "a",
+        "A",
+        "A",
+        "a"
+    ],
+    [
+        "abc",
+        "abc",
+        "ABC",
+        "Abc",
+        "abc"
+    ],
+    [
+        "ABC",
+        "abc",
+        "ABC",
+        "ABC",
+        "aBC"
+    ],
+    [
+        "aBcD",
+        "abcd",
+        "ABCD",
+        "ABcD",
+        "aBcD"
+    ],
+    [
+        "Title Case Words",
+        "title case words",
+        "TITLE CASE WORDS",
+        "Title Case Words",
+        "title Case Words"
+    ],
+    [
+        "snake_case",
+        "snake_case",
+        "SNAKE_CASE",
+        "Snake_case",
+        "snake_case"
+    ],
+    [
+        "camelCaseName",
+        "camelcasename",
+        "CAMELCASENAME",
+        "CamelCaseName",
+        "camelCaseName"
+    ],
+    [
+        "_extras",
+        "_extras",
+        "_EXTRAS",
+        "_extras",
+        "_extras"
+    ],
+    [
+        "elasticSchemaId",
+        "elasticschemaid",
+        "ELASTICSCHEMAID",
+        "ElasticSchemaId",
+        "elasticSchemaId"
+    ],
+    [
+        "1abc",
+        "1abc",
+        "1ABC",
+        "1abc",
+        "1abc"
+    ],
+    [
+        " leading",
+        " leading",
+        " LEADING",
+        " leading",
+        " leading"
+    ],
+    [
+        "élan",
+        "élan",
+        "éLAN",
+        "élan",
+        "élan"
+    ],
+    [
+        "Élan",
+        "Élan",
+        "ÉLAN",
+        "Élan",
+        "Élan"
+    ],
+    [
+        "ÉTÉ SPÉCIAL",
+        "ÉtÉ spÉcial",
+        "ÉTÉ SPÉCIAL",
+        "ÉTÉ SPÉCIAL",
+        "ÉTÉ SPÉCIAL"
+    ],
+    [
+        "été spécial",
+        "été spécial",
+        "éTé SPéCIAL",
+        "été spécial",
+        "été spécial"
+    ],
+    [
+        "àB",
+        "àb",
+        "àB",
+        "àB",
+        "àB"
+    ],
+    [
+        "Àb",
+        "Àb",
+        "ÀB",
+        "Àb",
+        "Àb"
+    ],
+    [
+        "straße",
+        "straße",
+        "STRAßE",
+        "Straße",
+        "straße"
+    ],
+    [
+        "STRASSE ẞ",
+        "strasse ẞ",
+        "STRASSE ẞ",
+        "STRASSE ẞ",
+        "sTRASSE ẞ"
+    ],
+    [
+        "İstanbul",
+        "İstanbul",
+        "İSTANBUL",
+        "İstanbul",
+        "İstanbul"
+    ],
+    [
+        "ıI",
+        "ıi",
+        "ıI",
+        "ıI",
+        "ıI"
+    ],
+    [
+        "ǅungla",
+        "ǅungla",
+        "ǅUNGLA",
+        "ǅungla",
+        "ǅungla"
+    ],
+    [
+        "ÆON",
+        "Æon",
+        "ÆON",
+        "ÆON",
+        "ÆON"
+    ],
+    [
+        "ωΩ Greek",
+        "ωΩ greek",
+        "ωΩ GREEK",
+        "ωΩ Greek",
+        "ωΩ Greek"
+    ],
+    [
+        "Ünïcödé MiXeD",
+        "Ünïcödé mixed",
+        "ÜNïCöDé MIXED",
+        "Ünïcödé MiXeD",
+        "Ünïcödé MiXeD"
+    ],
+    [
+        "😀Smile",
+        "😀smile",
+        "😀SMILE",
+        "😀Smile",
+        "😀Smile"
+    ],
+    [
+        "tab\tAND\nLINE",
+        "tab\tand\nline",
+        "TAB\tAND\nLINE",
+        "Tab\tAND\nLINE",
+        "tab\tAND\nLINE"
+    ],
+    [
+        "a-Z@[`{",
+        "a-z@[`{",
+        "A-Z@[`{",
+        "A-Z@[`{",
+        "a-Z@[`{"
+    ]
+]
