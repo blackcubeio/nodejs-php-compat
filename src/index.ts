@@ -17,7 +17,7 @@ export {
     isPlainObject,
     phpIterableValues,
 } from './php-array';
-export { isPhpEqual } from './php-compare';
+export { isPhpEqual, phpCompare } from './php-compare';
 export { phpFloat } from './php-float';
 export {
     ArithmeticError,

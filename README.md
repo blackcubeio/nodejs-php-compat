@@ -22,6 +22,7 @@ npm install @blackcube/php-js-toolkit
 | `phpFloatval(value)` | `(float) $value` | `phpFloatval('12abc')` → `12`, `phpFloatval('abc')` → `0` |
 | `isPhpTruthy(value)` | `(bool) $value` | `isPhpTruthy('0')` → `false`, `isPhpTruthy('0.0')` → `true` |
 | `isPhpEqual(left, right)` | `$left == $right` | `isPhpEqual(1, '1.0')` → `true`, `isPhpEqual('1', '01')` → `true`, `isPhpEqual(0, 'a')` → `false`, `isPhpEqual(null, '')` → `true` |
+| `phpCompare(left, right)` | `$left <=> $right` | `phpCompare('9', '10')` → `-1`, `phpCompare('9a', '10a')` → `1`, `phpCompare(null, 'a')` → `-1` |
 | `phpAdd(left, right)` | `$left + $right` | `phpAdd(1n, 2n)` → `3n`, `phpAdd(9223372036854775807n, 1n)` → `9223372036854775808`, a float |
 | `phpSubtract(left, right)` | `$left - $right` | `phpSubtract(1n, 0.5)` → `0.5` |
 | `phpMultiply(left, right)` | `$left * $right` | `phpMultiply(65n, 29n)` → `1885n`, `phpMultiply(2n, 1.5)` → `3` |
@@ -95,18 +96,24 @@ iterable object, a `Set` or a generator, stands for a `Traversable`.
 
 ## Comparing as PHP does
 
-`isPhpEqual(left, right)` is the `==` of PHP 8.
+`phpCompare(left, right)` is the `<=>` of PHP 8 — `-1`, `0` or `1` — and `isPhpEqual(left, right)` its `==`:
+whether `phpCompare()` gives `0`.
 
-- `null` equals an empty string. `null` or a boolean and any other value are compared as booleans:
-  `isPhpEqual(false, '0')` and `isPhpEqual(null, [])` are true.
+- `null` equals an empty string and comes before any other. `null` or a boolean and any other value are compared
+  as booleans, false first: `isPhpEqual(false, '0')` and `isPhpEqual(null, [])` are true.
 - Numbers are compared as numbers, and so are a number with a string that holds one from end to end, and two such
-  strings: `1` equals `'1.0'` and `' 1 '`, `'1'` equals `'01'`, `'1e3'` equals `'1000'`.
-- A number and a string that holds no number are compared as texts: `isPhpEqual(0, 'a')` is false.
-- Two strings written as integers past the 64 bits on the same side, or as the same infinite, are compared as they
-  are written: `'9223372036854775808'` does not equal `'9223372036854775809'`.
-- Two arrays are equal when they hold equal values under the same keys, whatever their order; an array equals
-  nothing but an array, `null` or a boolean.
+  strings: `1` equals `'1.0'` and `' 1 '`, `'1'` equals `'01'`, `'1e3'` equals `'1000'`, `'9'` comes before `'10'`.
+- A number and a string that holds no number are compared as texts, byte after byte, and so are two strings when
+  one holds no number: `isPhpEqual(0, 'a')` is false, `'9a'` comes after `'10a'`.
+- Two strings written as integers past the 64 bits on the same side and equal as floats, or as the same infinite,
+  are compared as they are written: `'9223372036854775808'` does not equal `'9223372036854775809'`.
+- Two arrays are equal when they hold equal values under the same keys, whatever their order; the one with fewer
+  values comes first; an array comes after anything that is neither an array, nor `null`, nor a boolean.
 - An object equals itself and the number `1`; a plain object without a key, the `stdClass` here, equals another one.
+
+Two values PHP cannot order — two arrays without the same keys — give `1` both ways. With as many values, two
+arrays are ordered by the first value that differs, in the order of the keys of the first: JavaScript reads the
+keys of an object that are written as integers in ascending order, whatever the order they were written in.
 
 ## Scripts
 
@@ -118,8 +125,8 @@ npm test        # every case replays what PHP 8.5 gave for the same value
 The values measured in PHP are in `tests/support/fixtures`: 4 515 floats, 59 numbers, 138 casts to an integer,
 the same 138 values cast to a float and told numeric or not, 25 casts to a boolean, 7 334 results of the arithmetic
 on 39 integers and floats, 108 JSON, 20 values iterated or not, the code points `\s` matches among all of Unicode,
-for the 256 bytes the ones `\s` matches without `u` and the ones `trim()` strips, and the `==` of the 14 400 pairs
-of 120 values.
+for the 256 bytes the ones `\s` matches without `u` and the ones `trim()` strips, and the `==` and the `<=>` of
+the 16 129 pairs of 127 values.
 
 ## License
 
