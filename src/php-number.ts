@@ -14,9 +14,9 @@ const INTEGER_LIMIT = 2 ** 63;
 /**
  * The largest and the smallest integer of PHP.
  */
-const INTEGER_MAX = 2n ** 63n - 1n;
+export const INTEGER_MAX = 2n ** 63n - 1n;
 
-const INTEGER_MIN = -(2n ** 63n);
+export const INTEGER_MIN = -(2n ** 63n);
 
 /**
  * The number a string starts with, as PHP reads it when it casts the string to an integer: `12abc`, ` 12`, `1e3abc`.

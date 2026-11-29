@@ -21,6 +21,7 @@ npm install @blackcube/php-js-toolkit
 | `isPhpNumeric(value)` | `is_numeric($value)` | `isPhpNumeric(' 1e3')` → `true`, `isPhpNumeric('12abc')` → `false` |
 | `phpFloatval(value)` | `(float) $value` | `phpFloatval('12abc')` → `12`, `phpFloatval('abc')` → `0` |
 | `isPhpTruthy(value)` | `(bool) $value` | `isPhpTruthy('0')` → `false`, `isPhpTruthy('0.0')` → `true` |
+| `isPhpEqual(left, right)` | `$left == $right` | `isPhpEqual(1, '1.0')` → `true`, `isPhpEqual('1', '01')` → `true`, `isPhpEqual(0, 'a')` → `false`, `isPhpEqual(null, '')` → `true` |
 | `phpAdd(left, right)` | `$left + $right` | `phpAdd(1n, 2n)` → `3n`, `phpAdd(9223372036854775807n, 1n)` → `9223372036854775808`, a float |
 | `phpSubtract(left, right)` | `$left - $right` | `phpSubtract(1n, 0.5)` → `0.5` |
 | `phpMultiply(left, right)` | `$left * $right` | `phpMultiply(65n, 29n)` → `1885n`, `phpMultiply(2n, 1.5)` → `3` |
@@ -92,6 +93,21 @@ for its associative array: both are iterated, a plain object by its values. An e
 `{}` in JSON, true as a boolean — where PHP writes `new stdClass`: an empty array of PHP is a list. Any other
 iterable object, a `Set` or a generator, stands for a `Traversable`.
 
+## Comparing as PHP does
+
+`isPhpEqual(left, right)` is the `==` of PHP 8.
+
+- `null` equals an empty string. `null` or a boolean and any other value are compared as booleans:
+  `isPhpEqual(false, '0')` and `isPhpEqual(null, [])` are true.
+- Numbers are compared as numbers, and so are a number with a string that holds one from end to end, and two such
+  strings: `1` equals `'1.0'` and `' 1 '`, `'1'` equals `'01'`, `'1e3'` equals `'1000'`.
+- A number and a string that holds no number are compared as texts: `isPhpEqual(0, 'a')` is false.
+- Two strings written as integers past the 64 bits on the same side, or as the same infinite, are compared as they
+  are written: `'9223372036854775808'` does not equal `'9223372036854775809'`.
+- Two arrays are equal when they hold equal values under the same keys, whatever their order; an array equals
+  nothing but an array, `null` or a boolean.
+- An object equals itself and the number `1`; a plain object without a key, the `stdClass` here, equals another one.
+
 ## Scripts
 
 ```bash
@@ -102,7 +118,8 @@ npm test        # every case replays what PHP 8.5 gave for the same value
 The values measured in PHP are in `tests/support/fixtures`: 4 515 floats, 59 numbers, 138 casts to an integer,
 the same 138 values cast to a float and told numeric or not, 25 casts to a boolean, 7 334 results of the arithmetic
 on 39 integers and floats, 108 JSON, 20 values iterated or not, the code points `\s` matches among all of Unicode,
-and for the 256 bytes the ones `\s` matches without `u` and the ones `trim()` strips.
+for the 256 bytes the ones `\s` matches without `u` and the ones `trim()` strips, and the `==` of the 14 400 pairs
+of 120 values.
 
 ## License
 
