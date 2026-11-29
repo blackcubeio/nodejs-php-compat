@@ -23,7 +23,7 @@ export {
     DivisionByZeroError,
     JsonError,
 } from './php-js-toolkit.errors';
-export { phpJsonEncode } from './php-json';
+export { type IPhpJsonMember, phpJsonEncode, phpJsonMembers } from './php-json';
 export {
     isPhpInteger,
     isPhpNumeric,

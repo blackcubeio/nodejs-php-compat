@@ -29,6 +29,7 @@ npm install @blackcube/php-js-toolkit
 | `phpModulo(left, right)` | `$left % $right` | `phpModulo(-7n, 2n)` → `-1n` |
 | `ArithmeticError`, `DivisionByZeroError` | the errors of the same name | raised by `phpDivide`, `phpIntdiv` and `phpModulo` on a zero divisor |
 | `phpJsonEncode(value)` | `json_encode($value)` | `phpJsonEncode({ path: '/a', price: 1e25 })` → `'{"path":"\/a","price":1.0e+25}'` |
+| `phpJsonMembers(json)` | `json_decode($json, true)`, each member with its `json_encode()` | `phpJsonMembers('{"a":{},"b":2.0}')` → `a` is `[]` written `[]`, `b` is `2` written `2` |
 | `PHP_SPACE` | `\s` in a pattern with the `u` modifier | ``new RegExp(`^${PHP_SPACE}+`, 'u')`` |
 | `PHP_ASCII_SPACE` | `\s` in a pattern without the `u` modifier | ``new RegExp(`${PHP_ASCII_SPACE}*,${PHP_ASCII_SPACE}*`)`` |
 | `phpTrim(value)` | `trim($string)` | `phpTrim(' a\n')` → `'a'`; the form feed stays, the null byte goes |
@@ -56,6 +57,20 @@ digits, `9.3e18` is past the integers and is written as PHP writes a float.
   gives the number it starts with, kept within the 64 bits; a list gives `0` when empty and `1` otherwise; an object
   gives `1`.
 - `phpJsonEncode` writes a list as a JSON array and a plain object as a JSON object, the empty ones too.
+
+## Reading a JSON back as PHP does
+
+A PHP code that decodes a JSON, changes a member and encodes it again does not write the other members as they were:
+`json_decode($json, true)` reads an object into an array, and `json_encode()` writes floats its own way.
+`phpJsonMembers` gives each member of a document with the value PHP reads and the text PHP writes back:
+
+- an empty object comes back as `[]`, and an object whose keys are `0`, `1`, `2`… as a list;
+- a float is written with its shortest digits — `2.0` becomes `2`, `2.50` becomes `2.5` — and in the exponent form
+  from `1e17` on (`1.0e+17`), while an integer keeps all its digits;
+- an integer past `2^53` is given in a `bigint`; past the 64 bits it is read as a float;
+- the members of an object stay in the order they are written, whatever their keys.
+
+It gives `null` for a document that is not an object or a list, that is not a JSON, or that PHP refuses.
 
 ## Computing as PHP does
 

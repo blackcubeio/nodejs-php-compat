@@ -1,0 +1,983 @@
+[
+    {
+        "json": "{\"a\":1}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1"
+            ]
+        ],
+        "recoded": "{\"a\":1}"
+    },
+    {
+        "json": "{\"a\":0}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "0"
+            ]
+        ],
+        "recoded": "{\"a\":0}"
+    },
+    {
+        "json": "{\"a\":-0}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "0"
+            ]
+        ],
+        "recoded": "{\"a\":0}"
+    },
+    {
+        "json": "{\"a\":-7}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "-7"
+            ]
+        ],
+        "recoded": "{\"a\":-7}"
+    },
+    {
+        "json": "{\"a\":1.0}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1"
+            ]
+        ],
+        "recoded": "{\"a\":1}"
+    },
+    {
+        "json": "{\"a\":2.50}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "2.5"
+            ]
+        ],
+        "recoded": "{\"a\":2.5}"
+    },
+    {
+        "json": "{\"a\":0.0}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "0"
+            ]
+        ],
+        "recoded": "{\"a\":0}"
+    },
+    {
+        "json": "{\"a\":-0.0}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "-0"
+            ]
+        ],
+        "recoded": "{\"a\":-0}"
+    },
+    {
+        "json": "{\"a\":3.0e0}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "3"
+            ]
+        ],
+        "recoded": "{\"a\":3}"
+    },
+    {
+        "json": "{\"a\":1e2}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "100"
+            ]
+        ],
+        "recoded": "{\"a\":100}"
+    },
+    {
+        "json": "{\"a\":1E2}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "100"
+            ]
+        ],
+        "recoded": "{\"a\":100}"
+    },
+    {
+        "json": "{\"a\":1e+2}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "100"
+            ]
+        ],
+        "recoded": "{\"a\":100}"
+    },
+    {
+        "json": "{\"a\":100000.0}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "100000"
+            ]
+        ],
+        "recoded": "{\"a\":100000}"
+    },
+    {
+        "json": "{\"a\":1e14}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "100000000000000"
+            ]
+        ],
+        "recoded": "{\"a\":100000000000000}"
+    },
+    {
+        "json": "{\"a\":1e15}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1000000000000000"
+            ]
+        ],
+        "recoded": "{\"a\":1000000000000000}"
+    },
+    {
+        "json": "{\"a\":1e16}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "10000000000000000"
+            ]
+        ],
+        "recoded": "{\"a\":10000000000000000}"
+    },
+    {
+        "json": "{\"a\":1e17}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1.0e+17"
+            ]
+        ],
+        "recoded": "{\"a\":1.0e+17}"
+    },
+    {
+        "json": "{\"a\":1e18}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1.0e+18"
+            ]
+        ],
+        "recoded": "{\"a\":1.0e+18}"
+    },
+    {
+        "json": "{\"a\":1e19}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1.0e+19"
+            ]
+        ],
+        "recoded": "{\"a\":1.0e+19}"
+    },
+    {
+        "json": "{\"a\":1e20}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1.0e+20"
+            ]
+        ],
+        "recoded": "{\"a\":1.0e+20}"
+    },
+    {
+        "json": "{\"a\":1e21}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1.0e+21"
+            ]
+        ],
+        "recoded": "{\"a\":1.0e+21}"
+    },
+    {
+        "json": "{\"a\":1e22}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1.0e+22"
+            ]
+        ],
+        "recoded": "{\"a\":1.0e+22}"
+    },
+    {
+        "json": "{\"a\":123456789012345678.0}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1.2345678901234568e+17"
+            ]
+        ],
+        "recoded": "{\"a\":1.2345678901234568e+17}"
+    },
+    {
+        "json": "{\"a\":999999999999999.0}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "999999999999999"
+            ]
+        ],
+        "recoded": "{\"a\":999999999999999}"
+    },
+    {
+        "json": "{\"a\":9999999999999998.0}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "9999999999999998"
+            ]
+        ],
+        "recoded": "{\"a\":9999999999999998}"
+    },
+    {
+        "json": "{\"a\":0.1}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "0.1"
+            ]
+        ],
+        "recoded": "{\"a\":0.1}"
+    },
+    {
+        "json": "{\"a\":0.001}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "0.001"
+            ]
+        ],
+        "recoded": "{\"a\":0.001}"
+    },
+    {
+        "json": "{\"a\":0.0001}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "0.0001"
+            ]
+        ],
+        "recoded": "{\"a\":0.0001}"
+    },
+    {
+        "json": "{\"a\":0.00001}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1.0e-5"
+            ]
+        ],
+        "recoded": "{\"a\":1.0e-5}"
+    },
+    {
+        "json": "{\"a\":1.5e-7}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1.5e-7"
+            ]
+        ],
+        "recoded": "{\"a\":1.5e-7}"
+    },
+    {
+        "json": "{\"a\":1.5e300}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1.5e+300"
+            ]
+        ],
+        "recoded": "{\"a\":1.5e+300}"
+    },
+    {
+        "json": "{\"a\":5e-324}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "5.0e-324"
+            ]
+        ],
+        "recoded": "{\"a\":5.0e-324}"
+    },
+    {
+        "json": "{\"a\":1.7976931348623157e308}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1.7976931348623157e+308"
+            ]
+        ],
+        "recoded": "{\"a\":1.7976931348623157e+308}"
+    },
+    {
+        "json": "{\"a\":0.30000000000000004}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "0.30000000000000004"
+            ]
+        ],
+        "recoded": "{\"a\":0.30000000000000004}"
+    },
+    {
+        "json": "{\"a\":1.0000000000000002}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1.0000000000000002"
+            ]
+        ],
+        "recoded": "{\"a\":1.0000000000000002}"
+    },
+    {
+        "json": "{\"a\":19.99}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "19.99"
+            ]
+        ],
+        "recoded": "{\"a\":19.99}"
+    },
+    {
+        "json": "{\"a\":9007199254740993}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "9007199254740993"
+            ]
+        ],
+        "recoded": "{\"a\":9007199254740993}"
+    },
+    {
+        "json": "{\"a\":9223372036854775807}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "9223372036854775807"
+            ]
+        ],
+        "recoded": "{\"a\":9223372036854775807}"
+    },
+    {
+        "json": "{\"a\":9223372036854775808}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "9.223372036854776e+18"
+            ]
+        ],
+        "recoded": "{\"a\":9.223372036854776e+18}"
+    },
+    {
+        "json": "{\"a\":-9223372036854775808}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "-9223372036854775808"
+            ]
+        ],
+        "recoded": "{\"a\":-9223372036854775808}"
+    },
+    {
+        "json": "{\"a\":-9223372036854775809}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "-9.223372036854776e+18"
+            ]
+        ],
+        "recoded": "{\"a\":-9.223372036854776e+18}"
+    },
+    {
+        "json": "{\"a\":123456789012345678901234567890}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1.2345678901234568e+29"
+            ]
+        ],
+        "recoded": "{\"a\":1.2345678901234568e+29}"
+    },
+    {
+        "json": "{\"a\":1e999}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                false
+            ]
+        ],
+        "recoded": false
+    },
+    {
+        "json": "{\"a\":\"é/è\"}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "\"\\u00e9\\/\\u00e8\""
+            ]
+        ],
+        "recoded": "{\"a\":\"\\u00e9\\/\\u00e8\"}"
+    },
+    {
+        "json": "{\"a\":\"é\\/\"}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "\"\\u00e9\\/\""
+            ]
+        ],
+        "recoded": "{\"a\":\"\\u00e9\\/\"}"
+    },
+    {
+        "json": "{\"a\":\"😀\"}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "\"\\ud83d\\ude00\""
+            ]
+        ],
+        "recoded": "{\"a\":\"\\ud83d\\ude00\"}"
+    },
+    {
+        "json": "{\"a\":\"😀\"}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "\"\\ud83d\\ude00\""
+            ]
+        ],
+        "recoded": "{\"a\":\"\\ud83d\\ude00\"}"
+    },
+    {
+        "json": "{\"a\":\"line\\nbreak\\t\\\"q\\\" \\\\ back\"}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "\"line\\nbreak\\t\\\"q\\\" \\\\ back\""
+            ]
+        ],
+        "recoded": "{\"a\":\"line\\nbreak\\t\\\"q\\\" \\\\ back\"}"
+    },
+    {
+        "json": "{\"a\":\"\\u0001\\u007f\"}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "\"\\u0001\""
+            ]
+        ],
+        "recoded": "{\"a\":\"\\u0001\"}"
+    },
+    {
+        "json": "{\"a\":\"<b> & 'x'\"}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "\"<b> & 'x'\""
+            ]
+        ],
+        "recoded": "{\"a\":\"<b> & 'x'\"}"
+    },
+    {
+        "json": "{\"é\":1}",
+        "error": "No error",
+        "members": [
+            [
+                "é",
+                "1"
+            ]
+        ],
+        "recoded": "{\"\\u00e9\":1}"
+    },
+    {
+        "json": "{\"a\\/b\":1}",
+        "error": "No error",
+        "members": [
+            [
+                "a/b",
+                "1"
+            ]
+        ],
+        "recoded": "{\"a\\/b\":1}"
+    },
+    {
+        "json": "{\"\":1}",
+        "error": "No error",
+        "members": [
+            [
+                "",
+                "1"
+            ]
+        ],
+        "recoded": "{\"\":1}"
+    },
+    {
+        "json": "{\"a\":\"\\ud800\"}",
+        "error": "Single unpaired UTF-16 surrogate in unicode escape",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "{\"a\":\"\\udc00\"}",
+        "error": "Single unpaired UTF-16 surrogate in unicode escape",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "{\"a\":true,\"b\":false,\"c\":null}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "true"
+            ],
+            [
+                "b",
+                "false"
+            ],
+            [
+                "c",
+                "null"
+            ]
+        ],
+        "recoded": "{\"a\":true,\"b\":false,\"c\":null}"
+    },
+    {
+        "json": "{}",
+        "error": "No error",
+        "members": [],
+        "recoded": "[]"
+    },
+    {
+        "json": "[]",
+        "error": "No error",
+        "members": [],
+        "recoded": "[]"
+    },
+    {
+        "json": "{\"a\":{}}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "[]"
+            ]
+        ],
+        "recoded": "{\"a\":[]}"
+    },
+    {
+        "json": "{\"a\":[]}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "[]"
+            ]
+        ],
+        "recoded": "{\"a\":[]}"
+    },
+    {
+        "json": "{\"a\":{\"b\":{}}}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "{\"b\":[]}"
+            ]
+        ],
+        "recoded": "{\"a\":{\"b\":[]}}"
+    },
+    {
+        "json": "{\"a\":[{},[]]}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "[[],[]]"
+            ]
+        ],
+        "recoded": "{\"a\":[[],[]]}"
+    },
+    {
+        "json": "{\"0\":\"x\",\"1\":\"y\"}",
+        "error": "No error",
+        "members": [
+            [
+                "0",
+                "\"x\""
+            ],
+            [
+                "1",
+                "\"y\""
+            ]
+        ],
+        "recoded": "[\"x\",\"y\"]"
+    },
+    {
+        "json": "{\"1\":\"x\",\"0\":\"y\"}",
+        "error": "No error",
+        "members": [
+            [
+                "1",
+                "\"x\""
+            ],
+            [
+                "0",
+                "\"y\""
+            ]
+        ],
+        "recoded": "{\"1\":\"x\",\"0\":\"y\"}"
+    },
+    {
+        "json": "{\"0\":\"x\",\"2\":\"y\"}",
+        "error": "No error",
+        "members": [
+            [
+                "0",
+                "\"x\""
+            ],
+            [
+                "2",
+                "\"y\""
+            ]
+        ],
+        "recoded": "{\"0\":\"x\",\"2\":\"y\"}"
+    },
+    {
+        "json": "{\"b\":1,\"2\":2,\"1\":3}",
+        "error": "No error",
+        "members": [
+            [
+                "b",
+                "1"
+            ],
+            [
+                "2",
+                "2"
+            ],
+            [
+                "1",
+                "3"
+            ]
+        ],
+        "recoded": "{\"b\":1,\"2\":2,\"1\":3}"
+    },
+    {
+        "json": "{\"a\":{\"10\":\"x\",\"2\":\"y\"}}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "{\"10\":\"x\",\"2\":\"y\"}"
+            ]
+        ],
+        "recoded": "{\"a\":{\"10\":\"x\",\"2\":\"y\"}}"
+    },
+    {
+        "json": "{\"a\":{\"0\":1,\"1\":2}}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "[1,2]"
+            ]
+        ],
+        "recoded": "{\"a\":[1,2]}"
+    },
+    {
+        "json": "{\"a\":1,\"a\":2}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "2"
+            ]
+        ],
+        "recoded": "{\"a\":2}"
+    },
+    {
+        "json": "{\"a\":1,\"b\":2,\"a\":3}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "3"
+            ],
+            [
+                "b",
+                "2"
+            ]
+        ],
+        "recoded": "{\"a\":3,\"b\":2}"
+    },
+    {
+        "json": "{\"01\":1,\"1\":2}",
+        "error": "No error",
+        "members": [
+            [
+                "01",
+                "1"
+            ],
+            [
+                "1",
+                "2"
+            ]
+        ],
+        "recoded": "{\"01\":1,\"1\":2}"
+    },
+    {
+        "json": "{\"-1\":1}",
+        "error": "No error",
+        "members": [
+            [
+                "-1",
+                "1"
+            ]
+        ],
+        "recoded": "{\"-1\":1}"
+    },
+    {
+        "json": "{\"1.5\":1}",
+        "error": "No error",
+        "members": [
+            [
+                "1.5",
+                "1"
+            ]
+        ],
+        "recoded": "{\"1.5\":1}"
+    },
+    {
+        "json": "{\"a\":{\"b\":[1,2.0,{\"c\":\"é\",\"d\":{}}]}}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "{\"b\":[1,2,{\"c\":\"\\u00e9\",\"d\":[]}]}"
+            ]
+        ],
+        "recoded": "{\"a\":{\"b\":[1,2,{\"c\":\"\\u00e9\",\"d\":[]}]}}"
+    },
+    {
+        "json": "[1,2]",
+        "error": "No error",
+        "members": [
+            [
+                "0",
+                "1"
+            ],
+            [
+                "1",
+                "2"
+            ]
+        ],
+        "recoded": "[1,2]"
+    },
+    {
+        "json": "[{\"a\":1.0}]",
+        "error": "No error",
+        "members": [
+            [
+                "0",
+                "{\"a\":1}"
+            ]
+        ],
+        "recoded": "[{\"a\":1}]"
+    },
+    {
+        "json": "[[1.0,2],\"x\"]",
+        "error": "No error",
+        "members": [
+            [
+                "0",
+                "[1,2]"
+            ],
+            [
+                "1",
+                "\"x\""
+            ]
+        ],
+        "recoded": "[[1,2],\"x\"]"
+    },
+    {
+        "json": " { \"a\" : 1 ,  \"b\" : [ 1 , 2 ] } ",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "1"
+            ],
+            [
+                "b",
+                "[1,2]"
+            ]
+        ],
+        "recoded": "{\"a\":1,\"b\":[1,2]}"
+    },
+    {
+        "json": "{\n\t\"a\": 2.0\r\n}",
+        "error": "No error",
+        "members": [
+            [
+                "a",
+                "2"
+            ]
+        ],
+        "recoded": "{\"a\":2}"
+    },
+    {
+        "json": "5",
+        "error": "No error",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "1.0",
+        "error": "No error",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "\"x\"",
+        "error": "No error",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "null",
+        "error": "No error",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "true",
+        "error": "No error",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "",
+        "error": "Syntax error",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "{a:1}",
+        "error": "Syntax error",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "{\"a\":1,}",
+        "error": "Syntax error",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "{'a':1}",
+        "error": "Syntax error",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "{\"a\":01}",
+        "error": "Syntax error",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "{\"a\":1.}",
+        "error": "Syntax error",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "{\"a\":.5}",
+        "error": "Syntax error",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "{\"a\":+1}",
+        "error": "Syntax error",
+        "members": null,
+        "recoded": null
+    },
+    {
+        "json": "{\"a\":NaN}",
+        "error": "Syntax error",
+        "members": null,
+        "recoded": null
+    }
+]
