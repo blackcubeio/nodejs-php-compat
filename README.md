@@ -33,6 +33,8 @@ npm install @blackcube/php-js-toolkit
 | `PHP_SPACE` | `\s` in a pattern with the `u` modifier | ``new RegExp(`^${PHP_SPACE}+`, 'u')`` |
 | `PHP_ASCII_SPACE` | `\s` in a pattern without the `u` modifier | ``new RegExp(`${PHP_ASCII_SPACE}*,${PHP_ASCII_SPACE}*`)`` |
 | `phpTrim(value)` | `trim($string)` | `phpTrim(' a\n')` → `'a'`; the form feed stays, the null byte goes |
+| `phpStrtolower(value)`, `phpStrtoupper(value)` | `strtolower($string)`, `strtoupper($string)` | `phpStrtolower('ÉTÉ')` → `'ÉtÉ'`: the letters of ASCII only |
+| `phpUcfirst(value)`, `phpLcfirst(value)` | `ucfirst($string)`, `lcfirst($string)` | `phpUcfirst('title')` → `'Title'`, `phpUcfirst('élan')` → `'élan'` |
 | `JsonError` | `JsonException` | raised by `phpJsonEncode` on `NaN` and on an infinite number |
 | `isPlainObject(value)` | an associative array | `isPlainObject({ a: 1 })` → `true`, `isPlainObject([1])` → `false` |
 | `isPhpIterable(value)` | `is_iterable($value)` | `isPhpIterable([1, 2])` → `true`, `isPhpIterable('abc')` → `false` |
