@@ -54,12 +54,32 @@ interface IRead {
 }
 
 /**
- * A string of a JSON as PHP writes it: the slash escaped, everything past ASCII as `\uXXXX`.
+ * The options of `json_encode()` that change how a string is written.
  */
-function encodeString(value: string): string {
-    return JSON.stringify(value)
-        .replace(/\//g, '\\/')
-        .replace(/[^\x00-\x7f]/g, (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`);
+export interface IPhpJsonOptions {
+    /**
+     * `JSON_UNESCAPED_SLASHES`: the slash is written as it is.
+     */
+    unescapedSlashes?: boolean;
+
+    /**
+     * `JSON_UNESCAPED_UNICODE`: the characters past ASCII are written as they are — but the two line separators
+     * U+2028 and U+2029, which PHP still escapes.
+     */
+    unescapedUnicode?: boolean;
+}
+
+/**
+ * A string of a JSON as PHP writes it: the slash escaped, everything past ASCII as `\uXXXX`, unless the options
+ * say otherwise.
+ */
+function encodeString(value: string, options: IPhpJsonOptions = {}): string {
+    const escaped = options.unescapedUnicode === true ? /[\u2028\u2029]/g : /[^\x00-\x7f]/g;
+    const encoded = options.unescapedSlashes === true
+        ? JSON.stringify(value)
+        : JSON.stringify(value).replace(/\//g, '\\/');
+
+    return encoded.replace(escaped, (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`);
 }
 
 /**
@@ -303,19 +323,20 @@ class PhpJsonReader {
 }
 
 /**
- * A value as the `json_encode()` of PHP writes it with its default options: no space, the slashes escaped, the
- * characters past ASCII escaped, the floats in the PHP form. A list is written as an array, a plain object as an
- * object; a key whose value is `undefined` is left out.
+ * A value as the `json_encode()` of PHP writes it: no space, the floats in the PHP form; with its default options the
+ * slashes escaped and the characters past ASCII escaped — `options` are `JSON_UNESCAPED_SLASHES` and
+ * `JSON_UNESCAPED_UNICODE`. A list is written as an array, a plain object as an object; a key whose value is
+ * `undefined` is left out.
  *
  * @throws JsonError on `NaN` and on an infinite number, with the message of PHP
  */
-export function phpJsonEncode(value: unknown): string {
+export function phpJsonEncode(value: unknown, options: IPhpJsonOptions = {}): string {
     let encoded: string;
 
     if (value === null || value === undefined) {
         encoded = 'null';
     } else if (typeof value === 'string') {
-        encoded = encodeString(value);
+        encoded = encodeString(value, options);
     } else if (typeof value === 'number') {
         encoded = encodeNumber(value);
     } else if (typeof value === 'bigint') {
@@ -323,11 +344,11 @@ export function phpJsonEncode(value: unknown): string {
     } else if (typeof value === 'boolean') {
         encoded = value === true ? 'true' : 'false';
     } else if (Array.isArray(value) === true) {
-        encoded = `[${(value as unknown[]).map((item) => phpJsonEncode(item)).join(',')}]`;
+        encoded = `[${(value as unknown[]).map((item) => phpJsonEncode(item, options)).join(',')}]`;
     } else {
         const members = Object.entries(value as Record<string, unknown>)
             .filter(([, member]) => member !== undefined)
-            .map(([key, member]) => `${encodeString(key)}:${phpJsonEncode(member)}`);
+            .map(([key, member]) => `${encodeString(key, options)}:${phpJsonEncode(member, options)}`);
         encoded = `{${members.join(',')}}`;
     }
 

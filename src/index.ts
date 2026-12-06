@@ -25,7 +25,7 @@ export {
     DivisionByZeroError,
     JsonError,
 } from './php-js-toolkit.errors';
-export { type IPhpJsonMember, phpJsonEncode, phpJsonMembers } from './php-json';
+export { type IPhpJsonMember, type IPhpJsonOptions, phpJsonEncode, phpJsonMembers } from './php-json';
 export {
     isPhpInteger,
     isPhpNumeric,
