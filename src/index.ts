@@ -37,8 +37,10 @@ export {
 export { PHP_ASCII_SPACE, PHP_SPACE } from './php-pattern';
 export {
     phpLcfirst,
+    phpString,
     phpStrtolower,
     phpStrtoupper,
+    phpStrtr,
     phpTrim,
     phpUcfirst,
 } from './php-string';
