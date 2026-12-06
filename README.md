@@ -37,6 +37,8 @@ npm install @blackcube/php-js-toolkit
 | `phpTrim(value)` | `trim($string)` | `phpTrim(' a\n')` → `'a'`; the form feed stays, the null byte goes |
 | `phpStrtolower(value)`, `phpStrtoupper(value)` | `strtolower($string)`, `strtoupper($string)` | `phpStrtolower('ÉTÉ')` → `'ÉtÉ'`: the letters of ASCII only |
 | `phpUcfirst(value)`, `phpLcfirst(value)` | `ucfirst($string)`, `lcfirst($string)` | `phpUcfirst('title')` → `'Title'`, `phpUcfirst('élan')` → `'élan'` |
+| `phpHtmlEntityDecode(value)` | `html_entity_decode($string, ENT_QUOTES \| ENT_HTML5, 'UTF-8')` | `phpHtmlEntityDecode('caf&eacute; &amp; th&#233; &lt')` → `'café & thé &lt'` |
+| `phpStripTags(value)` | `strip_tags($string)` | `phpStripTags('<p>1 < 2 and <b>bold</b></p>')` → `'1 < 2 and bold'` |
 | `JsonError` | `JsonException` | raised by `phpJsonEncode` on `NaN` and on an infinite number |
 | `isPlainObject(value)` | an associative array | `isPlainObject({ a: 1 })` → `true`, `isPlainObject([1])` → `false` |
 | `isPhpIterable(value)` | `is_iterable($value)` | `isPhpIterable([1, 2])` → `true`, `isPhpIterable('abc')` → `false` |
@@ -115,6 +117,23 @@ Two values PHP cannot order — two arrays without the same keys — give `1` bo
 arrays are ordered by the first value that differs, in the order of the keys of the first: JavaScript reads the
 keys of an object that are written as integers in ascending order, whatever the order they were written in.
 
+## Reading HTML as PHP does
+
+`phpHtmlEntityDecode(value)` reads the entities `html_entity_decode()` reads with `ENT_QUOTES | ENT_HTML5`: the 2 125
+named entities of HTML 5, by their exact name and with their semicolon, and the numeric ones in decimal and in
+hexadecimal.
+
+- An entity without its semicolon (`&lt`), an unknown name and a name in another case (`&Amp;`) stay as written.
+- A numeric entity gives no control character but the tab, the line feed and the form feed, no surrogate and no
+  non-character: `&#13;`, `&#xD800;` and `&#xFFFE;` stay as written.
+- A hexadecimal number is read as the `strtol()` of C reads it: `&#x0x41;` gives `A`.
+
+`phpStripTags(value)` reads the text as `strip_tags()` does, character by character, with no tag allowed.
+
+- A `<` followed by a space is text; any other `<` opens a tag, and a tag left open takes the rest of the text.
+- A `>` between the quotes of a tag does not close it.
+- A comment (`<!-- -->`), a declaration (`<!…>`) and a PHP block (`<?…?>`) go with the tags; the null bytes go too.
+
 ## Scripts
 
 ```bash
@@ -125,8 +144,9 @@ npm test        # every case replays what PHP 8.5 gave for the same value
 The values measured in PHP are in `tests/support/fixtures`: 4 515 floats, 59 numbers, 138 casts to an integer,
 the same 138 values cast to a float and told numeric or not, 25 casts to a boolean, 7 334 results of the arithmetic
 on 39 integers and floats, 108 JSON, 20 values iterated or not, the code points `\s` matches among all of Unicode,
-for the 256 bytes the ones `\s` matches without `u` and the ones `trim()` strips, and the `==` and the `<=>` of
-the 16 129 pairs of 127 values.
+for the 256 bytes the ones `\s` matches without `u` and the ones `trim()` strips, the `==` and the `<=>` of
+the 16 129 pairs of 127 values, the 2 125 named entities of HTML 5, the code points a numeric entity gives among all
+of Unicode, 2 240 strings with their entities read and 4 037 strings with their tags stripped.
 
 ## License
 
