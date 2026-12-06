@@ -42,6 +42,7 @@ npm install @blackcube/php-js-toolkit
 | `phpString(value)` | `(string) $value` | `phpString(true)` → `'1'`, `phpString(null)` → `''`, `phpString(0.1 + 0.2)` → `'0.3'`, `phpString([1])` → `'Array'` |
 | `phpHtmlEntityDecode(value)` | `html_entity_decode($string, ENT_QUOTES \| ENT_HTML5, 'UTF-8')` | `phpHtmlEntityDecode('caf&eacute; &amp; th&#233; &lt')` → `'café & thé &lt'` |
 | `phpStripTags(value)` | `strip_tags($string)` | `phpStripTags('<p>1 < 2 and <b>bold</b></p>')` → `'1 < 2 and bold'` |
+| `phpStripTags(value, allowedTags)` | `strip_tags($string, $allowed_tags)` | `phpStripTags('<p>1 < 2 and <b>bold</b></p>', ['p'])` → `'<p>1 < 2 and bold</p>'` |
 | `JsonError` | `JsonException` | raised by `phpJsonEncode` on `NaN` and on an infinite number |
 | `isPlainObject(value)` | an associative array | `isPlainObject({ a: 1 })` → `true`, `isPlainObject([1])` → `false` |
 | `isPhpIterable(value)` | `is_iterable($value)` | `isPhpIterable([1, 2])` → `true`, `isPhpIterable('abc')` → `false` |
@@ -131,11 +132,13 @@ hexadecimal.
   non-character: `&#13;`, `&#xD800;` and `&#xFFFE;` stay as written.
 - A hexadecimal number is read as the `strtol()` of C reads it: `&#x0x41;` gives `A`.
 
-`phpStripTags(value)` reads the text as `strip_tags()` does, character by character, with no tag allowed.
+`phpStripTags(value, allowedTags)` reads the text as `strip_tags()` does, character by character.
 
 - A `<` followed by a space is text; any other `<` opens a tag, and a tag left open takes the rest of the text.
 - A `>` between the quotes of a tag does not close it.
 - A comment (`<!-- -->`), a declaration (`<!…>`) and a PHP block (`<?…?>`) go with the tags; the null bytes go too.
+- The allowed tags are a list of names (`['p', 'a']`) or the tags in one string (`'<p><a>'`), whatever their case.
+  An allowed tag is kept as it is written, attributes included: `<p class="x">`, `</p>` and `<p/>` are all `<p>`.
 
 ## Scripts
 
