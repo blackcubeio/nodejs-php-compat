@@ -161,6 +161,9 @@ on: the 906 locales ICU has data for, and the likely subtags and distances of CL
   `false`: `x-private`.
 - The header is read in bytes, up to its first null byte. PHP gives `false` for a header longer than 157 bytes in
   which a tag is longer than 157 bytes.
+- A header given as a text is read in the bytes of UTF-8. PHP reads a header in the bytes it was received in, and
+  Node gives it one character for each byte: `phpLocaleAcceptFromHttp(Buffer.from(header, 'latin1'))` reads the
+  same bytes as PHP.
 
 `phpLocaleGetPrimaryLanguage(locale)` gives the language `Locale::getPrimaryLanguage()` reads at the start of a
 locale, in lower case, a three-letter code that has a two-letter one becoming it: `fr` for `FRA_fr`.
@@ -192,8 +195,8 @@ on 39 integers and floats, 108 JSON, 20 values iterated or not, the code points 
 for the 256 bytes the ones `\s` matches without `u` and the ones `trim()` strips, the `==` and the `<=>` of
 the 16 129 pairs of 127 values, the 2 125 named entities of HTML 5, the code points a numeric entity gives among all
 of Unicode, 2 240 strings with their entities read and 4 037 strings with their tags stripped; for the locales,
-6 934 `Accept-Language` headers, the 18 252 two- and three-letter language codes alone and 655 of them followed ten
-ways, the 906 locales of ICU in their two spellings, 12 languages in front of the 676 two-letter regions, and the
+6 934 `Accept-Language` headers and 1 387 more given in bytes, the 18 252 two- and three-letter language codes alone
+and 655 of them followed ten ways, the 906 locales of ICU in their two spellings, 12 languages in front of the 676 two-letter regions, and the
 language of 3 742 locales and of the 18 252 codes.
 
 ## License

@@ -27,6 +27,7 @@ interface IMeasuredLocale {
     regioned: Record<string, Array<string | null>>;
     available: Array<[string, string | null, string | null]>;
     primary: Array<[string, string | TRaised | null]>;
+    bytes: Array<[string, string | null]>;
 }
 
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
@@ -41,8 +42,8 @@ function languageCodes(): string[] {
 /**
  * `Locale::acceptFromHttp()` and `Locale::getPrimaryLanguage()`. `php-locale.json` holds what PHP 8.5 gave with ICU
  * 78.3, in an environment whose locale is `default`: headers and locales written by hand, drawn from subtags and
- * from tokens with a fixed seed, every two- and three-letter language code alone and followed, every locale ICU has
- * data for, and languages in front of every two-letter region.
+ * from tokens with a fixed seed, headers whose bytes are not a text, every two- and three-letter language code alone
+ * and followed, every locale ICU has data for, and languages in front of every two-letter region.
  */
 describe('phpLocaleAcceptFromHttp and phpLocaleGetPrimaryLanguage', () => {
     let measured: IMeasuredLocale;
@@ -77,6 +78,18 @@ describe('phpLocaleAcceptFromHttp and phpLocaleGetPrimaryLanguage', () => {
         expect(measured.accepted.length).toBeGreaterThan(6900);
         expect(measured.accepted.filter(([, locale]) => locale !== null).length).toBeGreaterThan(2400);
         expect(gaps).toEqual([]);
+    });
+
+    it('accepts every measured header given in bytes as PHP does', () => {
+        // The bytes are written in hexadecimal: they are not a text in UTF-8.
+        const gaps = measured.bytes
+            .map(([header, locale]) => [header, locale, phpLocaleAcceptFromHttp(Buffer.from(header, 'hex'), measured.default)])
+            .filter(([, locale, accepted]) => locale !== (accepted === false ? null : accepted));
+
+        expect(measured.bytes.length).toBeGreaterThan(1300);
+        expect(measured.bytes.filter(([, locale]) => locale !== null).length).toBeGreaterThan(160);
+        expect(gaps).toEqual([]);
+        expect(phpLocaleAcceptFromHttp(Buffer.from('fr-FR,fr;q=0.9', 'latin1'), measured.default)).toBe('fr_FR');
     });
 
     it('accepts every two- and three-letter language code as PHP does, alone and followed', () => {

@@ -36,10 +36,10 @@ const WHOLE_TAGS = new Set([
 let matcher: IcuLocaleMatcher | null = null;
 
 /**
- * A string as PHP holds it: one character for each of its bytes.
+ * A string as PHP holds it: one character for each of its bytes, the ones of UTF-8 for a text.
  */
-function bytes(value: string): string {
-    return Array.from(ENCODER.encode(value), (byte) => String.fromCharCode(byte)).join('');
+function bytes(value: string | Uint8Array): string {
+    return Array.from(typeof value === 'string' ? ENCODER.encode(value) : value, (byte) => String.fromCharCode(byte)).join('');
 }
 
 /**
@@ -94,10 +94,14 @@ function isHeaderRead(header: string, read: string): boolean {
  * The header is read and matched as ICU 78.3 does it: weights, likely subtags (`zh-TW` is `zh_Hant_TW`), aliases
  * (`iw` is `he`), distances between languages, scripts and regions.
  *
+ * A header given as a text is read in the bytes of UTF-8. A header may also be given in the bytes it was received
+ * in, which PHP reads as they are: Node gives a header one character for each byte, `Buffer.from(header, 'latin1')`
+ * gives the bytes back.
+ *
  * The locale by default is the one of the environment PHP runs in, whatever `Locale::setDefault()` was given: the
  * tag `i-default` followed by keywords (`i-default@currency=EUR`) stands for it.
  */
-export function phpLocaleAcceptFromHttp(header: string, defaultLocale: string = environmentLocale()): string | false {
+export function phpLocaleAcceptFromHttp(header: string | Uint8Array, defaultLocale: string = environmentLocale()): string | false {
     const given = bytes(header);
     const read = terminated(given);
     const desiredLocales = isHeaderRead(given, read) === true ? icuLocalePriorityList(read, defaultLocale) : null;
