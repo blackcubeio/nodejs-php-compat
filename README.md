@@ -43,6 +43,9 @@ npm install @blackcube/php-js-toolkit
 | `phpHtmlEntityDecode(value)` | `html_entity_decode($string, ENT_QUOTES \| ENT_HTML5, 'UTF-8')` | `phpHtmlEntityDecode('caf&eacute; &amp; th&#233; &lt')` → `'café & thé &lt'` |
 | `phpStripTags(value)` | `strip_tags($string)` | `phpStripTags('<p>1 < 2 and <b>bold</b></p>')` → `'1 < 2 and bold'` |
 | `phpStripTags(value, allowedTags)` | `strip_tags($string, $allowed_tags)` | `phpStripTags('<p>1 < 2 and <b>bold</b></p>', ['p'])` → `'<p>1 < 2 and bold</p>'` |
+| `phpLocaleAcceptFromHttp(header)` | `Locale::acceptFromHttp($header)` | `phpLocaleAcceptFromHttp('fr-FR,fr;q=0.9,en;q=0.8')` → `'fr_FR'`, `phpLocaleAcceptFromHttp('zh-TW')` → `'zh_Hant_TW'`, `phpLocaleAcceptFromHttp('fr;q=1.5')` → `false` |
+| `phpLocaleGetPrimaryLanguage(locale)` | `Locale::getPrimaryLanguage($locale)` | `phpLocaleGetPrimaryLanguage('zh-Hant-TW')` → `'zh'`, `phpLocaleGetPrimaryLanguage('FRA_fr')` → `'fr'`, `phpLocaleGetPrimaryLanguage('und')` → `''` |
+| `ValueError` | the error of the same name | raised by `phpLocaleGetPrimaryLanguage` on a locale with a null byte |
 | `JsonError` | `JsonException` | raised by `phpJsonEncode` on `NaN` and on an infinite number |
 | `isPlainObject(value)` | an associative array | `isPlainObject({ a: 1 })` → `true`, `isPlainObject([1])` → `false` |
 | `isPhpIterable(value)` | `is_iterable($value)` | `isPhpIterable([1, 2])` → `true`, `isPhpIterable('abc')` → `false` |
@@ -140,6 +143,42 @@ hexadecimal.
 - The allowed tags are a list of names (`['p', 'a']`) or the tags in one string (`'<p><a>'`), whatever their case.
   An allowed tag is kept as it is written, attributes included: `<p class="x">`, `</p>` and `<p/>` are all `<p>`.
 
+## Choosing a locale as PHP does
+
+`phpLocaleAcceptFromHttp(header)` gives the locale `Locale::acceptFromHttp()` gives for an `Accept-Language` header,
+or `false`. PHP asks ICU for it: this package holds a port of the code of ICU 78.3 that answers — the reading of the
+header and of a locale, the likely subtags, the distance between two locales, the choice — with the data it works
+on: the 906 locales ICU has data for, and the likely subtags and distances of CLDR.
+
+- The header is a list of tags separated by commas, each with a weight from 0 to 1 (`;q=0.8`, three decimals
+  read): the heaviest tag is asked first, the tags of one weight in their order, and a weight of zero takes a tag
+  away — `de;q=0.5,fr;q=0.6` gives `fr`, `fr;q=0,en` gives `en`. A tag that is no locale or a weight that is not
+  one, and the whole header gives `false`: `fr;q=1.5`.
+- A tag is a BCP 47 language tag or a locale of ICU, whatever its case: `fr-FR`, `en_US`, `sr-Latn-RS`,
+  `de-DE-1996`, `en-u-ca-gregory`, `fr@currency=EUR`.
+- A tag is matched with its likely subtags and by its aliases — `zh-TW` gives `zh_Hant_TW`, `iw` gives `he` —, and
+  the nearest locale ICU has data for is given: `en-XX` gives `en`, `la` gives `it_VA`. A tag near none gives
+  `false`: `x-private`.
+- The header is read in bytes, up to its first null byte. PHP gives `false` for a header longer than 157 bytes in
+  which a tag is longer than 157 bytes.
+
+`phpLocaleGetPrimaryLanguage(locale)` gives the language `Locale::getPrimaryLanguage()` reads at the start of a
+locale, in lower case, a three-letter code that has a two-letter one becoming it: `fr` for `FRA_fr`.
+
+- `und` and `root` give an empty string; a locale longer than 156 bytes gives `null`.
+- The 50 old tags that are a language as a whole — `i-klingon`, `zh-min-nan`, `sgn-FR` — are given back as they
+  are written.
+- A locale with a null byte raises `ValueError`, as PHP 8.5 does.
+
+Both take the locale by default as a second argument; without it, the locale of the environment is taken, as PHP
+does when `intl.default_locale` is not set. For `phpLocaleGetPrimaryLanguage` it is `Locale::getDefault()`, which
+an empty locale stands for. For `phpLocaleAcceptFromHttp` it is the locale of the environment PHP runs in, whatever
+`Locale::setDefault()` was given: the tag `i-default` followed by keywords stands for it.
+
+The data are the ones of ICU 78.3, the ICU of the PHP the values were measured on: `src/icu-locale-data.ts` is
+written from what the `ResourceBundle` of PHP reads of ICU. No package gives the matching of ICU to JavaScript: the
+`Intl` of the language chooses among the locales it is given, by another rule.
+
 ## Scripts
 
 ```bash
@@ -152,11 +191,17 @@ the same 138 values cast to a float and told numeric or not, 25 casts to a boole
 on 39 integers and floats, 108 JSON, 20 values iterated or not, the code points `\s` matches among all of Unicode,
 for the 256 bytes the ones `\s` matches without `u` and the ones `trim()` strips, the `==` and the `<=>` of
 the 16 129 pairs of 127 values, the 2 125 named entities of HTML 5, the code points a numeric entity gives among all
-of Unicode, 2 240 strings with their entities read and 4 037 strings with their tags stripped.
+of Unicode, 2 240 strings with their entities read and 4 037 strings with their tags stripped; for the locales,
+6 934 `Accept-Language` headers, the 18 252 two- and three-letter language codes alone and 655 of them followed ten
+ways, the 906 locales of ICU in their two spellings, 12 languages in front of the 676 two-letter regions, and the
+language of 3 742 locales and of the 18 252 codes.
 
 ## License
 
 BSD-3-Clause. See [LICENSE.md](LICENSE.md).
+
+The locale data and the code that reads and matches a locale come from ICU and stay under the Unicode License V3,
+for that part only: see [LICENSE-ICU.md](LICENSE-ICU.md).
 
 ## Author
 

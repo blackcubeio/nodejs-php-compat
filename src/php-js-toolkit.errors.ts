@@ -33,3 +33,13 @@ export class DivisionByZeroError extends ArithmeticError {
         this.name = 'DivisionByZeroError';
     }
 }
+
+/**
+ * An argument a function of PHP refuses — its `ValueError`. The message is the one of PHP.
+ */
+export class ValueError extends Error {
+    constructor(message: string, options?: ErrorOptions) {
+        super(message, options);
+        this.name = 'ValueError';
+    }
+}

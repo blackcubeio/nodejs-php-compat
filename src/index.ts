@@ -24,8 +24,10 @@ export {
     ArithmeticError,
     DivisionByZeroError,
     JsonError,
+    ValueError,
 } from './php-js-toolkit.errors';
 export { type IPhpJsonMember, type IPhpJsonOptions, phpJsonEncode, phpJsonMembers } from './php-json';
+export { phpLocaleAcceptFromHttp, phpLocaleGetPrimaryLanguage } from './php-locale';
 export {
     isPhpInteger,
     isPhpNumeric,
