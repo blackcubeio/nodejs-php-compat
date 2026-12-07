@@ -19,6 +19,7 @@ export {
 } from './php-array';
 export { isPhpEqual, phpCompare } from './php-compare';
 export { phpFloat } from './php-float';
+export { phpHtmlEntityDecode, phpStripTags } from './php-html';
 export {
     ArithmeticError,
     DivisionByZeroError,
