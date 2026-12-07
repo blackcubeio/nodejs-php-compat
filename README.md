@@ -31,6 +31,7 @@ npm install @blackcube/php-js-toolkit
 | `phpModulo(left, right)` | `$left % $right` | `phpModulo(-7n, 2n)` → `-1n` |
 | `ArithmeticError`, `DivisionByZeroError` | the errors of the same name | raised by `phpDivide`, `phpIntdiv` and `phpModulo` on a zero divisor |
 | `phpJsonEncode(value)` | `json_encode($value)` | `phpJsonEncode({ path: '/a', price: 1e25 })` → `'{"path":"\/a","price":1.0e+25}'` |
+| `phpJsonEncode(value, { unescapedSlashes, unescapedUnicode })` | `json_encode($value, JSON_UNESCAPED_SLASHES \| JSON_UNESCAPED_UNICODE)` | `phpJsonEncode({ path: '/été' }, { unescapedSlashes: true, unescapedUnicode: true })` → `'{"path":"/été"}'` |
 | `phpJsonMembers(json)` | `json_decode($json, true)`, each member with its `json_encode()` | `phpJsonMembers('{"a":{},"b":2.0}')` → `a` is `[]` written `[]`, `b` is `2` written `2` |
 | `PHP_SPACE` | `\s` in a pattern with the `u` modifier | ``new RegExp(`^${PHP_SPACE}+`, 'u')`` |
 | `PHP_ASCII_SPACE` | `\s` in a pattern without the `u` modifier | ``new RegExp(`${PHP_ASCII_SPACE}*,${PHP_ASCII_SPACE}*`)`` |
