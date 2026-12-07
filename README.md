@@ -37,6 +37,8 @@ npm install @blackcube/php-js-toolkit
 | `phpTrim(value)` | `trim($string)` | `phpTrim(' a\n')` → `'a'`; the form feed stays, the null byte goes |
 | `phpStrtolower(value)`, `phpStrtoupper(value)` | `strtolower($string)`, `strtoupper($string)` | `phpStrtolower('ÉTÉ')` → `'ÉtÉ'`: the letters of ASCII only |
 | `phpUcfirst(value)`, `phpLcfirst(value)` | `ucfirst($string)`, `lcfirst($string)` | `phpUcfirst('title')` → `'Title'`, `phpUcfirst('élan')` → `'élan'` |
+| `phpStrtr(value, pairs)` | `strtr($string, $pairs)` | `phpStrtr('Hi all', { Hi: 'Hello', Hello: 'Hi' })` → `'Hello all'`: the longest key first, nothing read twice |
+| `phpString(value)` | `(string) $value` | `phpString(true)` → `'1'`, `phpString(null)` → `''`, `phpString(0.1 + 0.2)` → `'0.3'`, `phpString([1])` → `'Array'` |
 | `phpHtmlEntityDecode(value)` | `html_entity_decode($string, ENT_QUOTES \| ENT_HTML5, 'UTF-8')` | `phpHtmlEntityDecode('caf&eacute; &amp; th&#233; &lt')` → `'café & thé &lt'` |
 | `phpStripTags(value)` | `strip_tags($string)` | `phpStripTags('<p>1 < 2 and <b>bold</b></p>')` → `'1 < 2 and bold'` |
 | `JsonError` | `JsonException` | raised by `phpJsonEncode` on `NaN` and on an infinite number |
