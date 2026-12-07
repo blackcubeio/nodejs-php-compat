@@ -199,6 +199,14 @@ of Unicode, 2 240 strings with their entities read and 4 037 strings with their 
 and 655 of them followed ten ways, the 906 locales of ICU in their two spellings, 12 languages in front of the 676 two-letter regions, and the
 language of 3 742 locales and of the 18 252 codes.
 
+`src/icu-locale-data.ts` is written by the two scripts of `tools/`, from the ICU of a PHP and from two source files
+of the same version of ICU (`icu4c/source/common`):
+
+```bash
+php tools/measure-icu-lang-info.php > icu-lang-info.json
+node tools/generate-icu-locale-data.mjs icu-lang-info.json uloc.cpp uloc_tag.cpp src/icu-locale-data.ts
+```
+
 ## License
 
 BSD-3-Clause. See [LICENSE.md](LICENSE.md).

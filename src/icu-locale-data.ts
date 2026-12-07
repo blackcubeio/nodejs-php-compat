@@ -6,7 +6,7 @@
 
 /**
  * The data ICU 78.3 reads and matches locales with, behind `Locale::acceptFromHttp()` of PHP: the `langInfo`
- * resource bundle as PHP 8.2.34 read it from its ICU (likely subtags, locale distances), the locales ICU has
+ * resource bundle as PHP 8.5.11 read it from its ICU (likely subtags, locale distances), the locales ICU has
  * data for, the three-letter codes `uloc.cpp` brings to two letters, the legacy and redundant tags of
  * `uloc_tag.cpp`, and the keys and types of the `keyTypeData` resource bundle.
  *
