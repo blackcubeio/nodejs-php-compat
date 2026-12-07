@@ -5,6 +5,7 @@
  */
 
 import { PHP_HTML5_ENTITIES } from './php-html-entities';
+import { phpStrtolower } from './php-string';
 
 /**
  * What `html_entity_decode()` takes for an entity: a number in decimal, a number in hexadecimal — which the
@@ -70,14 +71,51 @@ export function phpHtmlEntityDecode(value: string): string {
 }
 
 /**
- * A string without its HTML and PHP tags, its comments and its null bytes, as `strip_tags($value)` gives it — no
- * tag allowed. It reads the text as PHP does, character by character: a `<` followed by a space is text, a `>`
+ * Whether a tag read by `strip_tags()` is one of the allowed ones, as `php_tag_find()` says: the tag is brought
+ * down to its name between angle brackets, in lower case — `</p>`, `<p class="x">` and `<p/>` are `<p>` — and that
+ * is searched in the allowed tags as a piece of text.
+ */
+function isAllowedTag(tag: string, allowed: string): boolean {
+    let name = '';
+    let isNamed = false;
+    let isRead = false;
+
+    for (let position = 0; isRead === false; position += 1) {
+        const character = tag[position];
+
+        if (character === '<') {
+            name += character;
+        } else if (character === '>') {
+            isRead = true;
+        } else if (TAG_SPACES.includes(character) === false) {
+            isNamed = true;
+
+            if (character !== '/' || (tag[position - 1] !== '<' && tag[position + 1] !== '>')) {
+                name += character;
+            }
+        } else if (isNamed === true) {
+            isRead = true;
+        }
+    }
+
+    return allowed.includes(`${phpStrtolower(name)}>`);
+}
+
+/**
+ * A string without its HTML and PHP tags, its comments and its null bytes, as `strip_tags($value, $allowedTags)`
+ * gives it. It reads the text as PHP does, character by character: a `<` followed by a space is text, a `>`
  * between quotes does not close a tag, a tag left open takes the rest of the text.
  *
- *     phpStripTags('<p>1 < 2 and <b>bold</b></p>')   // '1 < 2 and bold'
+ * The allowed tags are kept as they are written, attributes included: a list of names (`['p', 'a']`) or the tags
+ * in one string (`'<p><a>'`), whatever their case. A comment, a PHP block and a declaration are never kept.
+ *
+ *     phpStripTags('<p>1 < 2 and <b>bold</b></p>')          // '1 < 2 and bold'
+ *     phpStripTags('<p>1 < 2 and <b>bold</b></p>', ['p'])   // '<p>1 < 2 and bold</p>'
  */
-export function phpStripTags(value: string): string {
+export function phpStripTags(value: string, allowedTags: string | string[] | null = null): string {
+    const allowed = phpStrtolower(typeof allowedTags === 'string' ? allowedTags : (allowedTags ?? []).map((name) => `<${name}>`).join(''));
     let stripped = '';
+    let tag = '';
     let state = StripState.TEXT;
     let depth = 0;
     let brackets = 0;
@@ -98,6 +136,7 @@ export function phpStripTags(value: string): string {
                 } else if (quote === '') {
                     last = '<';
                     state = StripState.TAG;
+                    tag += character;
                 }
             } else if (character === '>') {
                 if (depth > 0) {
@@ -112,6 +151,8 @@ export function phpStripTags(value: string): string {
             if (character === '<') {
                 if (quote === '' && isBeforeSpace === false) {
                     depth += 1;
+                } else if (quote === '') {
+                    tag += character;
                 }
             } else if (character === '>') {
                 if (depth > 0) {
@@ -123,6 +164,9 @@ export function phpStripTags(value: string): string {
                         quote = '';
                         isXml = false;
                         state = StripState.TEXT;
+                        tag += character;
+                        stripped += isAllowedTag(tag, allowed) === true ? tag : '';
+                        tag = '';
                     }
                 }
             } else if (isQuote === true) {
@@ -131,12 +175,15 @@ export function phpStripTags(value: string): string {
                 } else if (quote === character) {
                     quote = '';
                 }
+                tag += character;
             } else if (character === '!' && previous === '<') {
                 state = StripState.DECLARATION;
                 last = character;
             } else if (character === '?' && previous === '<') {
                 brackets = 0;
                 state = StripState.PHP;
+            } else if (character !== '\0') {
+                tag += character;
             }
         } else if (state === StripState.PHP) {
             if (character === '(') {
@@ -154,6 +201,7 @@ export function phpStripTags(value: string): string {
                     depth -= 1;
                 } else if (quote === '' && brackets === 0 && last !== '"' && previous === '?') {
                     state = StripState.TEXT;
+                    tag = '';
                 }
             } else if (isQuote === true) {
                 if (previous !== '\\') {
@@ -182,6 +230,7 @@ export function phpStripTags(value: string): string {
                     depth -= 1;
                 } else if (quote === '') {
                     state = StripState.TEXT;
+                    tag = '';
                 }
             } else if (isQuote === true) {
                 if (previous !== '\\') {
@@ -203,6 +252,7 @@ export function phpStripTags(value: string): string {
             }
         } else if (character === '>' && quote === '' && previous === '-' && position >= 2 && value[position - 2] === '-') {
             state = StripState.TEXT;
+            tag = '';
         }
     }
 
