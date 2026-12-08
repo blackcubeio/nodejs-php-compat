@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { ValueError } from '../src/php-js-toolkit.errors';
+import { ValueError } from '../src/php-compat.errors';
 import { phpLocaleAcceptFromHttp, phpLocaleGetPrimaryLanguage } from '../src/php-locale';
 import { fixture } from './support/fixture-helper';
 

@@ -7,7 +7,7 @@
 import { icuLanguage, icuLocale } from './icu-locale';
 import { IcuLocaleMatcher, icuLocaleMatcher, icuLocalePriorityList } from './icu-locale-matcher';
 import { icuLocaleTables } from './icu-locale-tables';
-import { ValueError } from './php-js-toolkit.errors';
+import { ValueError } from './php-compat.errors';
 import { phpStrtolower } from './php-string';
 
 /**

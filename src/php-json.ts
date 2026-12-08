@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { JsonError } from './php-js-toolkit.errors';
+import { JsonError } from './php-compat.errors';
 import { isPhpInteger } from './php-number';
 
 /**

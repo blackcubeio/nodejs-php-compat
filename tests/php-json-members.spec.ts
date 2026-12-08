@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { JsonError } from '../src/php-js-toolkit.errors';
+import { JsonError } from '../src/php-compat.errors';
 import { phpJsonMembers } from '../src/php-json';
 import { fixture } from './support/fixture-helper';
 
