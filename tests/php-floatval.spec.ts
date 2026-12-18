@@ -27,7 +27,7 @@ function written(float: string): number {
 
 /**
  * The cast to a float and what is numeric, as PHP gives them. `php-floatval.json` holds what PHP 8.5 gave for the
- * values the toolkit casts to an integer: `[value, (float) $value written with all its digits]` and
+ * values the package casts to an integer: `[value, (float) $value written with all its digits]` and
  * `[value, is_numeric($value)]`.
  */
 describe('cast to a float, numeric values', () => {

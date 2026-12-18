@@ -12,7 +12,7 @@ import {
     phpMultiply,
     phpSubtract,
 } from '../src/php-arithmetic';
-import { ArithmeticError, DivisionByZeroError } from '../src/php-js-toolkit.errors';
+import { ArithmeticError, DivisionByZeroError } from '../src/php-compat.errors';
 import { fixture } from './support/fixture-helper';
 
 interface IMeasuredArithmetic {

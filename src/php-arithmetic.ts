@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { ArithmeticError, DivisionByZeroError } from './php-js-toolkit.errors';
+import { ArithmeticError, DivisionByZeroError } from './php-compat.errors';
 
 /**
  * The largest and the smallest integer of PHP.

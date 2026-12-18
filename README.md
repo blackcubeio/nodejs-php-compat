@@ -1,4 +1,4 @@
-# @blackcube/php-js-toolkit
+# @blackcube/php-compat
 
 What makes JavaScript give the values PHP gives. The Blackcube packages exist in PHP and in Node, and both read and
 write the same database and the same files: a float written in a SQL, the name of a derived file, a JSON stored in a
@@ -7,7 +7,7 @@ column have to be the same on both sides. This package holds the code that makes
 ## Installation
 
 ```bash
-npm install @blackcube/php-js-toolkit
+npm install @blackcube/php-compat
 ```
 
 ## What is in it
@@ -52,7 +52,7 @@ npm install @blackcube/php-js-toolkit
 | `phpIterableValues(value)` | the values of a `foreach` | `phpIterableValues({ x: 1, y: 2 })` → `[1, 2]` |
 
 ```typescript
-import { phpFloat, phpJsonEncode } from '@blackcube/php-js-toolkit';
+import { phpFloat, phpJsonEncode } from '@blackcube/php-compat';
 
 const token = `rotate-${phpFloat(45.5)}`;              // 'rotate-45.5', as PHP writes it
 const json = phpJsonEncode({ path: '/blog/2026' });    // '{"path":"\/blog\/2026"}', as json_encode() writes it
