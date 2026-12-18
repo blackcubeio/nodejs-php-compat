@@ -29,7 +29,7 @@ npm install @blackcube/php-compat
 | `phpDivide(left, right)` | `$left / $right` | `phpDivide(6n, 3n)` → `2n`, `phpDivide(1n, 3n)` → `0.3333333333333333` |
 | `phpIntdiv(left, right)` | `intdiv($left, $right)` | `phpIntdiv(7n, 2n)` → `3n` |
 | `phpModulo(left, right)` | `$left % $right` | `phpModulo(-7n, 2n)` → `-1n` |
-| `ArithmeticError`, `DivisionByZeroError` | the errors of the same name | raised by `phpDivide`, `phpIntdiv` and `phpModulo` on a zero divisor |
+| `ArithmeticError`, `DivisionByZeroError` | the errors of the same name | `DivisionByZeroError` is raised by `phpDivide`, `phpIntdiv` and `phpModulo` on a zero divisor, `ArithmeticError` by `phpIntdiv` when the smallest integer is divided by `-1` |
 | `phpJsonEncode(value)` | `json_encode($value)` | `phpJsonEncode({ path: '/a', price: 1e25 })` → `'{"path":"\/a","price":1.0e+25}'` |
 | `phpJsonEncode(value, { unescapedSlashes, unescapedUnicode })` | `json_encode($value, JSON_UNESCAPED_SLASHES \| JSON_UNESCAPED_UNICODE)` | `phpJsonEncode({ path: '/été' }, { unescapedSlashes: true, unescapedUnicode: true })` → `'{"path":"/été"}'` |
 | `phpJsonMembers(json)` | `json_decode($json, true)`, each member with its `json_encode()` | `phpJsonMembers('{"a":{},"b":2.0}')` → `a` is `[]` written `[]`, `b` is `2` written `2` |
@@ -46,7 +46,7 @@ npm install @blackcube/php-compat
 | `phpLocaleAcceptFromHttp(header)` | `Locale::acceptFromHttp($header)` | `phpLocaleAcceptFromHttp('fr-FR,fr;q=0.9,en;q=0.8')` → `'fr_FR'`, `phpLocaleAcceptFromHttp('zh-TW')` → `'zh_Hant_TW'`, `phpLocaleAcceptFromHttp('fr;q=1.5')` → `false` |
 | `phpLocaleGetPrimaryLanguage(locale)` | `Locale::getPrimaryLanguage($locale)` | `phpLocaleGetPrimaryLanguage('zh-Hant-TW')` → `'zh'`, `phpLocaleGetPrimaryLanguage('FRA_fr')` → `'fr'`, `phpLocaleGetPrimaryLanguage('und')` → `''` |
 | `ValueError` | the error of the same name | raised by `phpLocaleGetPrimaryLanguage` on a locale with a null byte |
-| `JsonError` | `JsonException` | raised by `phpJsonEncode` on `NaN` and on an infinite number |
+| `JsonError` | `JsonException` | raised by `phpJsonEncode` on `NaN` and on an infinite number, and by `phpJsonMembers` on a number no float can hold (`1e999`) |
 | `isPlainObject(value)` | an associative array | `isPlainObject({ a: 1 })` → `true`, `isPlainObject([1])` → `false` |
 | `isPhpIterable(value)` | `is_iterable($value)` | `isPhpIterable([1, 2])` → `true`, `isPhpIterable('abc')` → `false` |
 | `phpIterableValues(value)` | the values of a `foreach` | `phpIterableValues({ x: 1, y: 2 })` → `[1, 2]` |
@@ -83,7 +83,8 @@ A PHP code that decodes a JSON, changes a member and encodes it again does not w
 - an integer past `2^53` is given in a `bigint`; past the 64 bits it is read as a float;
 - the members of an object stay in the order they are written, whatever their keys.
 
-It gives `null` for a document that is not an object or a list, that is not a JSON, or that PHP refuses.
+It gives `null` for a document that is not an object or a list, that is not a JSON, or that PHP refuses. A number no
+float can hold (`1e999`) raises `JsonError`: PHP reads it and cannot write it back.
 
 ## Computing as PHP does
 
