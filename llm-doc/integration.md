@@ -15,13 +15,13 @@ npm install @blackcube/nodejs-php-compat
 import { isPhpTruthy, phpFloat, phpJsonEncode } from '@blackcube/nodejs-php-compat';
 ```
 
-- One entry point: the package root. `package.json:11-17` exports `.` only; a deep import (`@blackcube/nodejs-php-compat/dist/…`, `…/src/php-float`) is not resolvable.
-- ES module (`import`, `dist/index.es.js`) and CommonJS (`require`, `dist/index.cjs`) are both shipped, with declarations (`dist/types/index.d.ts`). The published archive holds `dist` and `LICENSE-ICU.md` (`package.json:18-21`) plus what npm always adds (`package.json`, `README.md`, `LICENSE.md`).
-- Works under any framework and without one: the other packages of the port (`@blackcube/nodejs-query`, `@blackcube/nodejs-active-record`, `@blackcube/nodejs-fileprovider`, `@blackcube/dcore`, `@blackcube/ssr`, `@blackcube/nestjs-cms`) declare it as a dependency.
+- One entry point: the package root. `package.json:19-25` exports `.` only; a deep import (`@blackcube/nodejs-php-compat/dist/…`, `…/src/php-float`) is not resolvable.
+- ES module (`import`, `dist/index.es.js`) and CommonJS (`require`, `dist/index.cjs`) are both shipped, with declarations (`dist/types/index.d.ts`). The published archive holds `dist`, `docs`, `llm-doc`, `CHANGELOG.md` and `LICENSE-ICU.md` (`package.json:26-32`) plus what npm always adds (`package.json`, `README.md`, `LICENSE.md`).
+- Works under any framework and without one: the other packages of the port (`@blackcube/nodejs-query`, `@blackcube/nodejs-fileprovider`, `@blackcube/nodejs-active-record`, `@blackcube/nestjs-active-record`) declare it as a dependency.
 
 ## Build
 
-| Script (`package.json:33-39`) | Does |
+| Script (`package.json:44-50`) | Does |
 |---|---|
 | `npm run build` | `prebuild` (`rimraf ./dist`, `tsc --emitDeclarationOnly`), then `rollup -c`: `dist/index.cjs`, `dist/index.es.js`, source maps, `dist/types/` |
 | `npm run build:watch` | `rollup -cw` |

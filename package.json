@@ -4,6 +4,14 @@
     "description": "Blackcube PHP compatibility: what makes JavaScript give the values PHP gives — floats and integers written, casts, json_encode, patterns, arrays",
     "author": "Philippe Gaultier <philippe@blackcube.io>",
     "license": "BSD-3-Clause",
+    "homepage": "https://github.com/blackcubeio/nodejs-php-compat",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/blackcubeio/nodejs-php-compat.git"
+    },
+    "bugs": {
+        "url": "https://github.com/blackcubeio/nodejs-php-compat/issues"
+    },
     "type": "module",
     "module": "./dist/index.es.js",
     "main": "./dist/index.cjs",
@@ -17,6 +25,9 @@
     },
     "files": [
         "dist",
+        "docs",
+        "llm-doc",
+        "CHANGELOG.md",
         "LICENSE-ICU.md"
     ],
     "devDependencies": {
