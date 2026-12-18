@@ -8,16 +8,16 @@
 ## Installation and import
 
 ```bash
-npm install @blackcube/php-compat
+npm install @blackcube/nodejs-php-compat
 ```
 
 ```typescript
-import { isPhpTruthy, phpFloat, phpJsonEncode } from '@blackcube/php-compat';
+import { isPhpTruthy, phpFloat, phpJsonEncode } from '@blackcube/nodejs-php-compat';
 ```
 
-- One entry point: the package root. `package.json:11-17` exports `.` only; a deep import (`@blackcube/php-compat/dist/…`, `…/src/php-float`) is not resolvable.
+- One entry point: the package root. `package.json:11-17` exports `.` only; a deep import (`@blackcube/nodejs-php-compat/dist/…`, `…/src/php-float`) is not resolvable.
 - ES module (`import`, `dist/index.es.js`) and CommonJS (`require`, `dist/index.cjs`) are both shipped, with declarations (`dist/types/index.d.ts`). The published archive holds `dist` and `LICENSE-ICU.md` (`package.json:18-21`) plus what npm always adds (`package.json`, `README.md`, `LICENSE.md`).
-- Works under any framework and without one: the other packages of the port (`@blackcube/query`, `@blackcube/active-record`, `@blackcube/fileprovider`, `@blackcube/dcore`, `@blackcube/ssr`, `@blackcube/nestjs-cms`) declare it as a dependency.
+- Works under any framework and without one: the other packages of the port (`@blackcube/nodejs-query`, `@blackcube/nodejs-active-record`, `@blackcube/nodejs-fileprovider`, `@blackcube/dcore`, `@blackcube/ssr`, `@blackcube/nestjs-cms`) declare it as a dependency.
 
 ## Build
 
