@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Package | `@blackcube/nodejs-php-compat` (`package.json:2`), `1.0.0-beta15`, formerly `@blackcube/php-js-toolkit` |
-| Entry | `src/index.ts` — 37 runtime exports and 2 types; nothing else is public (`package.json:11-17`: one `exports` entry) |
+| Package | `@blackcube/nodejs-php-compat` (`package.json:2`), formerly `@blackcube/php-js-toolkit`, then `@blackcube/php-compat` |
+| Entry | `src/index.ts` — 37 runtime exports and 2 types; nothing else is public (`package.json:19-25`: one `exports` entry) |
 | Numbers | `phpFloat`, `phpNumber`, `phpInteger`, `phpFloatval`, `isPhpInteger`, `isPhpNumeric`, `isPhpTruthy`, `phpAdd`, `phpSubtract`, `phpMultiply`, `phpDivide`, `phpIntdiv`, `phpModulo` |
 | Comparison, arrays | `phpCompare`, `isPhpEqual`, `isPlainObject`, `isPhpIterable`, `phpIterableValues` |
 | JSON | `phpJsonEncode`, `phpJsonMembers`, types `IPhpJsonOptions`, `IPhpJsonMember` |
@@ -15,7 +15,7 @@
 | Locale | `phpLocaleAcceptFromHttp`, `phpLocaleGetPrimaryLanguage` (port of ICU 78.3) |
 | Errors | `ArithmeticError`, `DivisionByZeroError` (extends `ArithmeticError`), `JsonError`, `ValueError` (`src/php-compat.errors.ts`) |
 | Requires | nothing at runtime (`package.json` has no `dependencies`). ES2022 (`tsconfig.json`: `target` and `lib` `es2022`): `bigint`, `TextEncoder`, `Intl.DateTimeFormat`. |
-| Formats | ES module `dist/index.es.js`, CommonJS `dist/index.cjs`, declarations `dist/types/index.d.ts` (`package.json:8-17`) |
+| Formats | ES module `dist/index.es.js`, CommonJS `dist/index.cjs`, declarations `dist/types/index.d.ts` (`package.json:16-25`) |
 | PHP counterpart | none: it reproduces PHP itself (the language, `ext/standard`, `ext/json`, `ext/intl`), not a Blackcube package |
 | License | BSD-3-Clause; the locale data and the locale code come from ICU and stay under the Unicode License V3 (`LICENSE-ICU.md`) |
 

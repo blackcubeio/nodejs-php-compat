@@ -10,7 +10,7 @@ A function enters the package with its measurement. In this order:
 2. Build a corpus of values (edge cases included: empty, bytes past ASCII, the 64-bit bounds, `NaN`, null bytes) and pass it to the real PHP; store what PHP returns in `tests/support/fixtures/<name>.json`.
 3. Write `src/php-<topic>.ts` (or add to the existing file of the topic) and export it from `src/index.ts`.
 4. Write `tests/<name>.spec.ts` that replays the whole fixture through `fixture<T>()`.
-5. Add its row to the table of `README.md`, and to the part of `llm-doc/` it belongs to.
+5. Add its name to its topic in the table of `README.md`, and document it in the page of `docs/` and the part of `llm-doc/` it belongs to.
 
 Conventions of the existing code to copy: one exit per function (a result variable, one `return`), explicit comparisons (`=== true`, `=== false`), a docblock that states the PHP expression reproduced and where JavaScript differs, the three-line license header.
 
