@@ -1,4 +1,4 @@
-# @blackcube/nodejs-php-compat — LLM index
+# @blackcube/php-compat — LLM index
 
 **Role:** what makes JavaScript give the values PHP gives. The Blackcube packages exist in PHP and in Node and both read and write the same database and the same files: a float written in a SQL, the name of a derived file, a JSON stored in a column must be the same on both sides. This package holds the functions that reproduce the PHP language and its standard library, each one measured against PHP 8.5. No dependency, no framework, no I/O.
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Package | `@blackcube/nodejs-php-compat` (`package.json:2`) |
+| Package | `@blackcube/php-compat` (`package.json:2`) |
 | Entry | `src/index.ts` — 37 runtime exports and 2 types; nothing else is public (`package.json:19-25`: one `exports` entry) |
 | Numbers | `phpFloat`, `phpNumber`, `phpInteger`, `phpFloatval`, `isPhpInteger`, `isPhpNumeric`, `isPhpTruthy`, `phpAdd`, `phpSubtract`, `phpMultiply`, `phpDivide`, `phpIntdiv`, `phpModulo` |
 | Comparison, arrays | `phpCompare`, `isPhpEqual`, `isPlainObject`, `isPhpIterable`, `phpIterableValues` |
