@@ -1,6 +1,6 @@
 {
     "name": "@blackcube/nodejs-php-compat",
-    "version": "1.0.0-beta15",
+    "version": "1.0.0",
     "description": "Blackcube PHP compatibility: what makes JavaScript give the values PHP gives — floats and integers written, casts, json_encode, patterns, arrays",
     "author": "Philippe Gaultier <philippe@blackcube.io>",
     "license": "BSD-3-Clause",
