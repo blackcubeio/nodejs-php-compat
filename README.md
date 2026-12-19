@@ -1,4 +1,4 @@
-# @blackcube/nodejs-php-compat
+# @blackcube/php-compat
 
 What makes JavaScript give the values PHP gives. The Blackcube packages exist in PHP and in Node, and both read and
 write the same database and the same files: a float written in a SQL, the name of a derived file, a JSON stored in a
@@ -11,13 +11,13 @@ package.
 ## Installation
 
 ```bash
-npm install @blackcube/nodejs-php-compat
+npm install @blackcube/php-compat
 ```
 
 ## Usage
 
 ```typescript
-import { isPhpEqual, phpFloat, phpJsonEncode } from '@blackcube/nodejs-php-compat';
+import { isPhpEqual, phpFloat, phpJsonEncode } from '@blackcube/php-compat';
 
 const token = `rotate-${phpFloat(45.5)}`;              // 'rotate-45.5', as PHP writes it
 const json = phpJsonEncode({ path: '/blog/2026' });    // '{"path":"\/blog\/2026"}', as json_encode() writes it
