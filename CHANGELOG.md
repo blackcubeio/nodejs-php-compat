@@ -6,8 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ## [1.0.0] - 2026-12-19
 
-Initial release, published as `@blackcube/nodejs-php-compat`. It follows the betas named `@blackcube/php-js-toolkit`,
-then `@blackcube/php-compat`.
+Initial release.
 
 - Numbers: `phpFloat`, `phpNumber`, `phpInteger`, `phpFloatval`, `isPhpInteger`, `isPhpNumeric`, `isPhpTruthy`; the
   arithmetic of PHP on `bigint` and `number`: `phpAdd`, `phpSubtract`, `phpMultiply`, `phpDivide`, `phpIntdiv`,
