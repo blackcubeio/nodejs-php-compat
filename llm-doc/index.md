@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Package | `@blackcube/nodejs-php-compat` (`package.json:2`), formerly `@blackcube/php-js-toolkit`, then `@blackcube/php-compat` |
+| Package | `@blackcube/nodejs-php-compat` (`package.json:2`) |
 | Entry | `src/index.ts` — 37 runtime exports and 2 types; nothing else is public (`package.json:19-25`: one `exports` entry) |
 | Numbers | `phpFloat`, `phpNumber`, `phpInteger`, `phpFloatval`, `isPhpInteger`, `isPhpNumeric`, `isPhpTruthy`, `phpAdd`, `phpSubtract`, `phpMultiply`, `phpDivide`, `phpIntdiv`, `phpModulo` |
 | Comparison, arrays | `phpCompare`, `isPhpEqual`, `isPlainObject`, `isPhpIterable`, `phpIterableValues` |
