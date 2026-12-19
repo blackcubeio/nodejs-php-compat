@@ -1,4 +1,4 @@
-# Documentation — @blackcube/nodejs-php-compat
+# Documentation — @blackcube/php-compat
 
 The functions that make JavaScript give the values PHP gives. A Blackcube application can run in PHP and in Node on the
 same database and the same files: what one side writes, the other reads, and both have to write it the same way. Each

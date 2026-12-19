@@ -3,7 +3,7 @@
 ## npm
 
 ```bash
-npm install @blackcube/nodejs-php-compat
+npm install @blackcube/php-compat
 ```
 
 No dependency at run time. The package needs ES2022: `bigint`, `TextEncoder`, `Intl.DateTimeFormat`.
@@ -11,10 +11,10 @@ No dependency at run time. The package needs ES2022: `bigint`, `TextEncoder`, `I
 ## Import
 
 ```typescript
-import { isPhpTruthy, phpFloat, phpJsonEncode } from '@blackcube/nodejs-php-compat';
+import { isPhpTruthy, phpFloat, phpJsonEncode } from '@blackcube/php-compat';
 ```
 
-- One entry point, the package root: a deep import (`@blackcube/nodejs-php-compat/dist/…`) does not resolve.
+- One entry point, the package root: a deep import (`@blackcube/php-compat/dist/…`) does not resolve.
 - ES module (`dist/index.es.js`) and CommonJS (`dist/index.cjs`), with their declarations (`dist/types/`).
 - Pure functions and four error classes: no configuration, no state to initialise, no I/O. The locale matcher is built
   once, on the first `phpLocaleAcceptFromHttp()`.
