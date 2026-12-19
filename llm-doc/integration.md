@@ -21,17 +21,18 @@ import { isPhpTruthy, phpFloat, phpJsonEncode } from '@blackcube/nodejs-php-comp
 
 ## Build
 
-| Script (`package.json:44-50`) | Does |
+| Script (`package.json:44-51`) | Does |
 |---|---|
 | `npm run build` | `prebuild` (`rimraf ./dist`, `tsc --emitDeclarationOnly`), then `rollup -c`: `dist/index.cjs`, `dist/index.es.js`, source maps, `dist/types/` |
 | `npm run build:watch` | `rollup -cw` |
+| `npm publish` | `prepublishOnly`: `npm run build` first, so the published `dist/` is built from the published `src/` |
 | `npm test` | Jest in ES-module mode (`node --experimental-vm-modules …/jest.js`) |
 
 `rollup.config.js` bundles `src/index.ts` into the two files named by `package.json` (`main`, `module`).
 
 ## Tests
 
-- Specs: `tests/*.spec.ts` (16 suites, 104 tests on 2026-12-08). No database, no network, no environment variable.
+- Specs: `tests/*.spec.ts` (16 suites, 104 tests on 2026-12-19). No database, no network, no environment variable.
 - Every spec replays a fixture: `tests/support/fixtures/<name>.json` holds what PHP 8.5 returned for a corpus of values; `fixture<T>(name)` reads it (`tests/support/fixture-helper.ts`).
 
 | Fixture | Measures |
