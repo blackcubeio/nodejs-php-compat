@@ -38,7 +38,7 @@ The tests need no database, no network and no environment variable. Each one rep
 | `php-arithmetic.json` | 7 334 results of the six operations on 39 integers and floats |
 | `php-compare.json` | `==` and `<=>` of the 16 129 pairs of 127 values |
 | `php-json.json`, `php-json-flags.json`, `php-json-members.json` | `json_encode()` of 108 values and 3 refused ones; 37 values under the four combinations of the two flags; 93 documents decoded and encoded again |
-| `php-array.json` | 20 values iterated or not |
+| `php-array.json`, `php-natsort.json` | 20 values iterated or not; `natsort()` on the 5 929 ordered pairs of 77 strings and on 11 lists |
 | `php-pattern.json`, `php-string.json`, `php-case.json`, `php-strtr.json` | `\s` with `u` over all of Unicode; for the 256 bytes, `\s` without `u` and `trim()`; 30 strings through the case functions; 913 `strtr()` and 38 casts to a string |
 | `php-html.json`, `php-strip-tags.json` | the 2 125 named entities, the numeric entities over all of Unicode, 2 240 decoded strings, 4 037 stripped strings; 1 673 strings stripped under 20 lists of allowed tags |
 | `php-locale.json` | 6 934 `Accept-Language` headers and 1 387 more in bytes, the language codes alone and followed ten ways, the 906 locales, 12 languages in front of the 676 two-letter regions, the language of 3 742 locales |

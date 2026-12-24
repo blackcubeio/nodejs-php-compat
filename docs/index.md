@@ -23,7 +23,7 @@ measured against PHP 8.5.
 |---|---|
 | [installation.md](installation.md) | Install, import, the formats, the tests and their measurements, the ICU data |
 | [numbers.md](numbers.md) | Integer or float, writing a number, casting, computing |
-| [compare.md](compare.md) | `==` and `<=>`, arrays and objects, iterating |
+| [compare.md](compare.md) | `==` and `<=>`, arrays and objects, iterating, the natural order of `natsort()` |
 | [json.md](json.md) | `json_encode()`, reading a stored JSON back as PHP does |
 | [strings.md](strings.md) | Casting to a string, trimming, case, `strtr()`, `\s`, HTML entities, `strip_tags()` |
 | [locale.md](locale.md) | `Accept-Language` and the language of a locale, as ICU answers |
@@ -36,6 +36,7 @@ measured against PHP 8.5.
 | Cast a value as PHP casts it | `phpInteger`, `phpFloatval`, `isPhpTruthy`, `phpString` |
 | Compute without losing the digits of a 64-bit integer | `phpAdd`, `phpSubtract`, `phpMultiply`, `phpDivide`, `phpIntdiv`, `phpModulo` with `bigint` |
 | Compare two values as `==` or `<=>` does | `isPhpEqual`, `phpCompare` |
+| Put names in the order `natsort()` puts them in | `phpNatsort` |
 | Write a JSON PHP also reads | `phpJsonEncode` |
 | Change one member of a stored JSON as PHP would | `phpJsonMembers`, then `phpJsonEncode` for the changed member |
 | Port a `\s` of a PHP pattern | `PHP_SPACE` (with `u`), `PHP_ASCII_SPACE` (without) |

@@ -7,9 +7,9 @@
 | | |
 |---|---|
 | Package | `@blackcube/php-compat` (`package.json:2`) |
-| Entry | `src/index.ts` — 37 runtime exports and 2 types; nothing else is public (`package.json:19-25`: one `exports` entry) |
+| Entry | `src/index.ts` — 38 runtime exports and 2 types; nothing else is public (`package.json:19-25`: one `exports` entry) |
 | Numbers | `phpFloat`, `phpNumber`, `phpInteger`, `phpFloatval`, `isPhpInteger`, `isPhpNumeric`, `isPhpTruthy`, `phpAdd`, `phpSubtract`, `phpMultiply`, `phpDivide`, `phpIntdiv`, `phpModulo` |
-| Comparison, arrays | `phpCompare`, `isPhpEqual`, `isPlainObject`, `isPhpIterable`, `phpIterableValues` |
+| Comparison, arrays | `phpCompare`, `isPhpEqual`, `isPlainObject`, `isPhpIterable`, `phpIterableValues`, `phpNatsort` |
 | JSON | `phpJsonEncode`, `phpJsonMembers`, types `IPhpJsonOptions`, `IPhpJsonMember` |
 | Strings, HTML | `phpString`, `phpTrim`, `phpStrtolower`, `phpStrtoupper`, `phpUcfirst`, `phpLcfirst`, `phpStrtr`, `PHP_SPACE`, `PHP_ASCII_SPACE`, `phpHtmlEntityDecode`, `phpStripTags` |
 | Locale | `phpLocaleAcceptFromHttp`, `phpLocaleGetPrimaryLanguage` (port of ICU 78.3) |
@@ -23,7 +23,7 @@
 
 - One function per PHP behaviour, named after it: `php<Name>` returns what PHP returns, `isPhp<Name>` answers what a PHP predicate answers. A function never does more than its PHP model.
 - PHP has two number types, JavaScript one. Everywhere in this package: a `number` that is whole and within `-2^63 … 2^63 - 1` **is an integer** (`isPhpInteger`, `src/php-number.ts:65-67`); any other `number` is a float; a `bigint` is always an integer. A PHP float that happens to be whole (`1.0`) cannot be told from the integer `1`: see `numbers.md`.
-- PHP has one array, JavaScript two shapes. A JavaScript list is the PHP list array; a plain object (`{}` literal or null prototype, `src/php-array.ts:11-15`) is the PHP associative array. `undefined` is read as `null`.
+- PHP has one array, JavaScript two shapes. A JavaScript list is the PHP list array; a plain object (`{}` literal or null prototype, `src/php-array.ts:36-40`) is the PHP associative array. `undefined` is read as `null`.
 - Strings are compared and measured in **bytes of UTF-8**, as PHP holds them (`src/php-compare.ts:88-103`, `src/php-locale.ts:41-43`); the case functions touch the letters of ASCII only.
 - Messages of the errors are the messages of PHP, word for word (`Division by zero`, `Modulo by zero`, `Inf and NaN cannot be JSON encoded`).
 - Every exported function has a fixture measured in PHP 8.5 (`tests/support/fixtures/*.json`) and a spec that replays it. A value not in a fixture is not guaranteed: measure it before relying on it.
@@ -34,7 +34,7 @@
 | File | Content | Read when |
 |---|---|---|
 | `numbers.md` | Integer / float rule, `phpFloat`, `phpNumber`, `phpInteger`, `phpFloatval`, `isPhpNumeric`, `isPhpTruthy`, the six arithmetic functions, their errors. | before writing or reading a number as PHP does |
-| `compare.md` | `phpCompare` (`<=>`), `isPhpEqual` (`==`), the array and object rules, `isPlainObject`, `isPhpIterable`, `phpIterableValues`. | before comparing two values or iterating one |
+| `compare.md` | `phpCompare` (`<=>`), `isPhpEqual` (`==`), the array and object rules, `isPlainObject`, `isPhpIterable`, `phpIterableValues`, `phpNatsort` (`natsort()`). | before comparing two values, iterating one or sorting names as PHP does |
 | `json.md` | `phpJsonEncode` and its two options, `phpJsonMembers`, how floats and integers are written, `JsonError`. | before writing or rewriting a JSON PHP also reads |
 | `strings.md` | `phpString`, `phpTrim`, case functions, `phpStrtr`, `PHP_SPACE` / `PHP_ASCII_SPACE`, `phpHtmlEntityDecode`, `phpStripTags`. | before porting a PHP string or HTML treatment |
 | `locale.md` | `phpLocaleAcceptFromHttp`, `phpLocaleGetPrimaryLanguage`, the ICU port and its data, default locale, bytes. | before negotiating a language |
