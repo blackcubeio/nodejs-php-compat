@@ -27,7 +27,7 @@ const same = isPhpEqual('1', '01');                    // true, as '1' == '01' i
 | Topic | Functions | |
 |---|---|---|
 | Numbers | `phpFloat`, `phpNumber`, `phpInteger`, `phpFloatval`, `isPhpInteger`, `isPhpNumeric`, `isPhpTruthy`, `phpAdd`, `phpSubtract`, `phpMultiply`, `phpDivide`, `phpIntdiv`, `phpModulo` | [docs/numbers.md](docs/numbers.md) |
-| Comparison, arrays | `phpCompare`, `isPhpEqual`, `isPlainObject`, `isPhpIterable`, `phpIterableValues` | [docs/compare.md](docs/compare.md) |
+| Comparison, arrays | `phpCompare`, `isPhpEqual`, `isPlainObject`, `isPhpIterable`, `phpIterableValues`, `phpNatsort` | [docs/compare.md](docs/compare.md) |
 | JSON | `phpJsonEncode`, `phpJsonMembers` | [docs/json.md](docs/json.md) |
 | Strings, HTML | `phpString`, `phpTrim`, `phpStrtolower`, `phpStrtoupper`, `phpUcfirst`, `phpLcfirst`, `phpStrtr`, `PHP_SPACE`, `PHP_ASCII_SPACE`, `phpHtmlEntityDecode`, `phpStripTags` | [docs/strings.md](docs/strings.md) |
 | Locale | `phpLocaleAcceptFromHttp`, `phpLocaleGetPrimaryLanguage` | [docs/locale.md](docs/locale.md) |

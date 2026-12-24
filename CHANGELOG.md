@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Arrays: `phpNatsort`, a list of strings in the order `natsort()` puts them in — `strnatcmp()` transcribed from PHP,
+  tested against what PHP 8.5.11 gives on the 5 929 ordered pairs of 77 strings and on 11 lists.
+
 ## [1.0.0] - 2026-12-19
 
 Initial release.
