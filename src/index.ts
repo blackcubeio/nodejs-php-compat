@@ -16,6 +16,7 @@ export {
     isPhpIterable,
     isPlainObject,
     phpIterableValues,
+    phpNatsort,
 } from './php-array';
 export { isPhpEqual, phpCompare } from './php-compare';
 export { phpFloat } from './php-float';
