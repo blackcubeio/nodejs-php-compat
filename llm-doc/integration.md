@@ -32,7 +32,7 @@ import { isPhpTruthy, phpFloat, phpJsonEncode } from '@blackcube/php-compat';
 
 ## Tests
 
-- Specs: `tests/*.spec.ts` (16 suites, 104 tests on 2026-12-19). No database, no network, no environment variable.
+- Specs: `tests/*.spec.ts` (17 suites, 110 tests on 2026-12-24). No database, no network, no environment variable.
 - Every spec replays a fixture: `tests/support/fixtures/<name>.json` holds what PHP 8.5 returned for a corpus of values; `fixture<T>(name)` reads it (`tests/support/fixture-helper.ts`).
 
 | Fixture | Measures |
@@ -42,7 +42,7 @@ import { isPhpTruthy, phpFloat, phpJsonEncode } from '@blackcube/php-compat';
 | `php-arithmetic.json` | 7 334 results of the six operations on 39 integers and floats |
 | `php-compare.json` | `==` and `<=>` of the 16 129 pairs of 127 values |
 | `php-json.json`, `php-json-flags.json`, `php-json-members.json` | `json_encode()` of 108 values and 3 refused ones; 37 values under the four combinations of the two flags; 93 documents decoded and encoded again |
-| `php-array.json` | 20 values iterated or not |
+| `php-array.json`, `php-natsort.json` | 20 values iterated or not; `natsort()` on the 5 929 ordered pairs of 77 strings and on 11 lists |
 | `php-pattern.json`, `php-string.json`, `php-case.json`, `php-strtr.json` | `\s` with `u` over all of Unicode; for the 256 bytes, `\s` without `u` and `trim()`; 30 strings through the case functions; 913 `strtr()` and 38 casts to a string |
 | `php-html.json`, `php-strip-tags.json` | the 2 125 named entities, the numeric entities over all of Unicode, 2 240 decoded strings, 4 037 stripped strings; 1 673 strings stripped under 20 lists of allowed tags |
 | `php-locale.json` | 6 934 `Accept-Language` headers and 1 387 more in bytes, the language codes alone and followed ten ways, the 906 locales, 12 languages in front of the 676 two-letter regions, the language of 3 742 locales |
